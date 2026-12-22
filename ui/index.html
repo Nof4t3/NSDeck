@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSDeck</title>
+<style>
+  :root { --bg: #0f1218; --text: #e8ecf3; --muted: #8a94a6; --accent: #ff8a3d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font-family: system-ui, sans-serif; }
+  main { height: 100%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 16px; padding: 24px; text-align: center; }
+  h1 { font-size: 48px; margin: 0; }
+  p { color: var(--muted); margin: 0; font-size: 18px; }
+  button { min-height: 56px; padding: 0 24px; border: 0; border-radius: 12px;
+    background: var(--accent); color: #111; font-size: 18px; font-weight: 600; cursor: pointer; }
+  #out { color: var(--muted); font-size: 16px; min-height: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>NSDeck</h1>
+  <p>Nouveau départ — squelette Tauri 2.</p>
+  <button id="ping">Tester le back-end</button>
+  <div id="out"></div>
+</main>
+<script>
+  const invoke = window.__TAURI__.core.invoke;
+  document.getElementById('ping').addEventListener('click', async () => {
+    try { document.getElementById('out').textContent = await invoke('ping'); }
+    catch (e) { document.getElementById('out').textContent = 'Erreur : ' + e; }
+  });
+</script>
+</body>
+</html>

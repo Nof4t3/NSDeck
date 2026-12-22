@@ -1,0 +1,217 @@
+#!/usr/bin/env bash
+#
+# nsdeck-monitor — bascule propre mode moniteur nexmon <-> Wi-Fi station stock
+# sur la Switch V1 (BCM4356 rev A3, firmware Cypress 7.35.252.108).
+#
+# Design : le BOOT reste TOUJOURS en firmware/pilote STOCK (Wi-Fi garanti).
+#          "on"  bascule vers le firmware+pilote nexmon et active le monitor.
+#          "off" restaure le stock et reconnecte le Wi-Fi.
+#
+# ATTENTION : le mode moniteur COUPE le Wi-Fi station (la puce FullMAC ne fait
+# pas station+monitor en même temps). Lance "on" depuis la console locale ou via
+# Ethernet, sinon tu perds l'accès SSH-Wi-Fi jusqu'au "off" (ou un reboot, qui
+# redémarre toujours en stock).
+#
+set -u
+
+# --- chemins ---------------------------------------------------------------
+FWDIR=/lib/firmware/brcm
+A3="$FWDIR/brcmfmac4356A3-pcie.bin"          # nom réclamé par le pilote switchroot
+STD="$FWDIR/brcmfmac4356-pcie.bin"           # nom réclamé par le pilote nexmon vanilla
+ZST="$FWDIR/brcmfmac4356-pcie.bin.zst"       # blob compressé stock (symlink)
+A3TXT="$FWDIR/brcmfmac4356A3-pcie.txt"       # NVRAM A3 (stock)
+STDTXT="$FWDIR/brcmfmac4356-pcie.txt"        # NVRAM pour le nom standard (nexmon)
+
+# --- configuration (surchargeable par variables d'environnement) -----------
+# Utilisateur propriétaire de l'arbre nexmon et des backups (défaut: l'appelant sudo).
+NSUSER="${NSUSER:-${SUDO_USER:-$(id -un)}}"
+NSHOME="${NSHOME:-/home/$NSUSER}"
+
+NEXMON_FW=$NSHOME/nexmon/patches/bcm4356/7_35_252_108/nexmon/fw_bcmdhd.bin
+NEXMON_KO=$NSHOME/nexmon/patches/driver/brcmfmac_4.9.y-nexmon/brcmfmac.ko
+STOCK_FW=$NSHOME/nexmon-backup/brcmfmac4356A3-pcie.bin.stock
+STOCK_KO=$NSHOME/nexmon-backup/brcmfmac.ko.stock
+KO_DST=/lib/modules/4.9.140-l4t/kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko
+
+IFACE=wlp1s0
+WIFI_CON="${NSDECK_WIFI:-YourWiFiSSID}"   # SSID station à reconnecter au "off" (surcharge: NSDECK_WIFI)
+STATE=/run/nsdeck-monitor.state
+
+MD5_NEXMON_FW=01b25613d605df43657dc494643448eb
+MD5_STOCK_FW=c0740396338bcbdcd48ee8404e08f990
+
+# --- utilitaires -----------------------------------------------------------
+die(){ echo "ERREUR: $*" >&2; exit 1; }
+need_root(){ [ "$(id -u)" = 0 ] || die "à lancer en root (sudo nsdeck-monitor $*)"; }
+have(){ command -v "$1" >/dev/null 2>&1; }
+
+check_artifacts(){
+  [ -f "$NEXMON_FW" ] || die "firmware nexmon absent: $NEXMON_FW"
+  [ -f "$NEXMON_KO" ] || die "pilote nexmon absent: $NEXMON_KO"
+  [ -f "$STOCK_FW" ]  || die "backup firmware stock absent: $STOCK_FW"
+  [ -f "$STOCK_KO" ]  || die "backup pilote stock absent: $STOCK_KO"
+}
+
+reload_driver(){            # rmmod + modprobe, attend l'interface
+  rmmod brcmfmac 2>/dev/null
+  sleep 1
+  depmod -a 2>/dev/null
+  modprobe brcmfmac || die "modprobe brcmfmac a échoué"
+  for i in $(seq 1 20); do
+    ip link show "$IFACE" >/dev/null 2>&1 && return 0
+    sleep 1
+  done
+  die "interface $IFACE non apparue après le chargement du pilote"
+}
+
+cur_fw_md5(){ md5sum "$A3" 2>/dev/null | awk '{print $1}'; }
+cur_ko_size(){ stat -c%s "$KO_DST" 2>/dev/null; }
+
+# --- actions ---------------------------------------------------------------
+do_on(){
+  need_root on
+  check_artifacts
+  [ "$(md5sum "$NEXMON_FW" | awk '{print $1}')" = "$MD5_NEXMON_FW" ] \
+    || die "md5 du firmware nexmon inattendu (fichier corrompu ?)"
+
+  local chan="${1:-6}"
+  echo ">> Passage en MODE MONITEUR (nexmon) — canal $chan"
+  echo "   (le Wi-Fi station va être coupé)"
+
+  # NM ne doit pas interférer AVEC LE WIFI, mais on le laisse tourner
+  # (sinon un accès Ethernet géré par NM tomberait aussi).
+  nmcli dev disconnect "$IFACE" 2>/dev/null
+  nmcli dev set "$IFACE" managed no 2>/dev/null
+
+  rmmod brcmfmac 2>/dev/null; sleep 1
+
+  # firmware nexmon aux DEUX noms (le pilote nexmon réclame le nom standard)
+  cp -f "$NEXMON_FW" "$A3"  || die "copie firmware -> $A3"
+  cp -f "$NEXMON_FW" "$STD" || die "copie firmware -> $STD"
+  [ -e "$ZST" ] && mv -f "$ZST" "$ZST.off"           # neutralise le blob compressé
+  [ -f "$STDTXT" ] || cp -f "$A3TXT" "$STDTXT" 2>/dev/null
+
+  # pilote nexmon
+  cp -f "$NEXMON_KO" "$KO_DST" || die "copie pilote nexmon"
+  depmod -a 2>/dev/null
+  modprobe brcmfmac || die "modprobe brcmfmac (nexmon) a échoué"
+  for i in $(seq 1 20); do ip link show "$IFACE" >/dev/null 2>&1 && break; sleep 1; done
+  ip link show "$IFACE" >/dev/null 2>&1 || die "interface $IFACE absente après chargement nexmon"
+
+  ip link set "$IFACE" up 2>/dev/null
+  nexutil -I"$IFACE" -m2 >/dev/null 2>&1 || nexutil -I"$IFACE" -m2
+  iw dev "$IFACE" set channel "$chan" 2>/dev/null \
+    || iw dev "$IFACE" set channel "$chan" HT20 2>/dev/null
+  echo "monitor" > "$STATE"
+
+  echo ">> État :"
+  local m; m=$(nexutil -I"$IFACE" -m 2>/dev/null)
+  echo "   nexutil monitor = ${m:-?}"
+  iw dev "$IFACE" info 2>/dev/null | grep -E 'type|channel' | sed 's/^/   /'
+  echo ">> Capture :   sudo tcpdump -i $IFACE -e -s0"
+  echo ">> Injection : sudo aireplay-ng -9 $IFACE   (test), ou tes outils"
+  echo ">> Retour Wi-Fi : sudo nsdeck-monitor off"
+}
+
+do_off(){
+  need_root off
+  echo ">> Retour en WI-FI STATION (stock)"
+  nexutil -I"$IFACE" -m0 >/dev/null 2>&1
+
+  rmmod brcmfmac 2>/dev/null; sleep 1
+
+  # firmware stock + ménage des noms ajoutés
+  cp -f "$STOCK_FW" "$A3" || die "restauration firmware stock -> $A3"
+  rm -f "$STD" "$STDTXT"
+  [ -e "$ZST.off" ] && mv -f "$ZST.off" "$ZST"
+
+  # pilote stock
+  cp -f "$STOCK_KO" "$KO_DST" || die "restauration pilote stock"
+  depmod -a 2>/dev/null
+  modprobe brcmfmac || die "modprobe brcmfmac (stock) a échoué"
+  for i in $(seq 1 20); do ip link show "$IFACE" >/dev/null 2>&1 && break; sleep 1; done
+
+  # reconnexion Wi-Fi robuste (NM est resté actif)
+  nmcli dev set "$IFACE" managed yes 2>/dev/null
+  nmcli radio wifi on 2>/dev/null
+  echo "monitor-off" > "$STATE"
+  local ok=0
+  for i in $(seq 1 6); do
+    sleep 3
+    nmcli dev wifi rescan 2>/dev/null
+    if nmcli -w 15 con up "$WIFI_CON" >/dev/null 2>&1; then ok=1; break; fi
+  done
+  if [ "$ok" = 1 ]; then
+    echo ">> Wi-Fi reconnecté :"; nmcli -t -f NAME,DEVICE,STATE con show --active 2>/dev/null | grep "$IFACE" | sed 's/^/   /'
+    ip -4 -o addr show "$IFACE" 2>/dev/null | awk '{print "   IP: "$4}'
+  else
+    echo "!! Reconnexion auto au profil '$WIFI_CON' non confirmée."
+    echo "   NetworkManager va retenter (autoconnect). Sinon :"
+    echo "     sudo nmcli dev wifi connect $WIFI_CON"
+    echo "   ou un reboot (redémarre toujours en stock avec Wi-Fi)."
+  fi
+}
+
+do_status(){
+  local fw ko mode
+  fw=$(cur_fw_md5); ko=$(cur_ko_size)
+  echo "=== nsdeck-monitor : état ==="
+  case "$fw" in
+    "$MD5_NEXMON_FW") echo "firmware sur disque : NEXMON ($fw)";;
+    "$MD5_STOCK_FW")  echo "firmware sur disque : STOCK  ($fw)";;
+    *)                echo "firmware sur disque : inconnu ($fw)";;
+  esac
+  case "$ko" in
+    5945944) echo "pilote brcmfmac     : NEXMON ($ko o)";;
+    323640)  echo "pilote brcmfmac     : STOCK  ($ko o)";;
+    *)       echo "pilote brcmfmac     : inconnu ($ko o)";;
+  esac
+  mode=$(nexutil -I"$IFACE" -m 2>/dev/null)
+  echo "nexutil monitor     : ${mode:-indisponible (pilote stock)}"
+  iw dev "$IFACE" info 2>/dev/null | grep -E 'type|channel' | sed 's/^/iw: /'
+  echo "--- modes supportés ---"
+  iw phy phy0 info 2>/dev/null | sed -n '/Supported interface modes/,/Band/p' | grep -E '\* ' | sed 's/^/  /'
+  echo "--- Wi-Fi ---"
+  nmcli -t -f NAME,DEVICE,STATE con show --active 2>/dev/null | grep "$IFACE" | sed 's/^/  /' || echo "  (non connecté)"
+}
+
+do_capture(){   # capture temporisée SANS perdre la main : on -> capture -> off
+  need_root capture
+  local sec="${1:-15}" chan="${2:-6}"
+  local out="$NSHOME/nsdeck-capture-$(date +%Y%m%d-%H%M%S).pcap"
+  do_on "$chan"
+  echo ">> Capture $sec s sur canal $chan -> $out"
+  timeout "$sec" tcpdump -i "$IFACE" -e -s0 -w "$out" 2>/dev/null
+  echo ">> $(tcpdump -r "$out" 2>/dev/null | wc -l) trames capturées dans $out"
+  do_off
+}
+
+do_inject_test(){
+  need_root inject-test
+  have aireplay-ng || die "aireplay-ng absent (apt install aircrack-ng)"
+  local chan="${1:-6}"
+  do_on "$chan"
+  echo ">> Test d'injection (aireplay-ng -9) sur canal $chan — 15 s"
+  timeout 20 aireplay-ng -9 "$IFACE"
+  echo ">> (relance 'sudo nsdeck-monitor off' si tu veux revenir au Wi-Fi maintenant)"
+}
+
+case "${1:-}" in
+  on)          shift; do_on "$@";;
+  off)         shift; do_off "$@";;
+  status|st)   do_status;;
+  capture)     shift; do_capture "$@";;
+  inject-test) shift; do_inject_test "$@";;
+  *) cat <<USAGE
+nsdeck-monitor — mode moniteur nexmon à la demande (BCM4356 Switch)
+Usage :
+  sudo nsdeck-monitor on [canal]       bascule en moniteur nexmon (défaut canal 6)
+  sudo nsdeck-monitor off              restaure le Wi-Fi station stock
+  nsdeck-monitor status                état firmware/pilote/monitor/Wi-Fi
+  sudo nsdeck-monitor capture [s] [ch] capture temporisée puis retour Wi-Fi auto
+  sudo nsdeck-monitor inject-test [ch] test d'injection (aireplay-ng -9) puis reste en monitor
+Note : "on"/"capture" coupent le Wi-Fi ; lance-les en console locale ou via Ethernet.
+       Le boot redémarre toujours en stock (Wi-Fi garanti).
+USAGE
+  ;;
+esac

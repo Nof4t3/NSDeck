@@ -1,0 +1,11 @@
+._*
+.DS_Store
+.idea/
+.qwen/
+src-tauri/target/
+src-tauri/gen/
+*.bin
+*.o
+obj/
+gen/
+log/
