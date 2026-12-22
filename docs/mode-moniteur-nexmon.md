@@ -25,7 +25,7 @@
   `0x5C0` de la variante STA — sinon la file TX est NULL et rien ne radie). **Preuve** :
   un sniffer tiers (Wireless Diagnostics du Mac, canal 1) a capturé **373 trames injectées**
   (SA `de:ad:be:ef:ca:fe`) à 1 Mb/s, FCS valide. Pilotage via
-  `nexutil -I wlp1s0 -s408 …` ou `tools/nexmon-monitor/inject.py`.
+  `nexutil -I wlp1s0 -s408 …` ou `tools/nexmon-monitor/tools/inject.py`.
   ⚠️ **Cette puce ne capture pas son propre TX** → vérifier l'injection avec un sniffer tiers.
 - **Coexistence** : le firmware patché fait aussi le **Wi‑Fi station normal** (scan +
   connexion OK) ; le monitor s'active/désactive à la demande (`nexutil -m2` / `-m0`).
@@ -224,7 +224,7 @@ sudo LD_PRELOAD=/usr/lib/libnexmon.so airodump-ng wlp1s0
 > résolu** (cf. Verdict). Conservés comme contexte historique. Chez nous : capture ET
 > injection fonctionnent. Pour l'injection, utiliser **`nexutil -s408`** (chemin netlink) —
 > l'injection via aireplay/sysfs (`libnexio`, ioctl brut) **échoue** sur ce pilote
-> (errno 95), c'est attendu : passer par `tools/nexmon-monitor/inject.py`.
+> (errno 95), c'est attendu : passer par `tools/nexmon-monitor/tools/inject.py`.
 
 - **Issue #693 (`seemoo-lab/nexmon`)** — plateforme **identique** (Switch V1, L4T
   Noble 24.04, kernel `4.9.140-l4t`, firmware `7.35.101.5`) : l'interface monitor est

@@ -1,0 +1,3 @@
+[submodule "tools/nexmon-monitor"]
+	path = tools/nexmon-monitor
+	url = https://github.com/Nof4t3/NS-Nexmon.git

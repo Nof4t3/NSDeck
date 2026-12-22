@@ -46,8 +46,10 @@ injection**, via a community nexmon port.
 - `ui/` — static frontend (`index.html`), no bundler.
 - `src-tauri/` — the Rust crate: `src/main.rs` registers commands,
   `tauri.conf.json` points `frontendDist` at `../ui`.
-- `tools/nexmon-monitor/` — the Wi‑Fi monitor/injection tooling and the nexmon
-  **patch sources** for firmware `7.35.252.108` (see its `PORT-NOTES.md`).
+- `tools/nexmon-monitor/` — a **git submodule** → the
+  [NS‑Nexmon](https://github.com/Nof4t3/NS-Nexmon) project: the Wi‑Fi
+  monitor/injection tooling and the nexmon **patch sources** for firmware
+  `7.35.252.108` (see its `patch/PORT-NOTES.md`). Clone with `--recursive`.
 - `docs/` — the monitor‑mode write‑up.
 
 ### Build & run (on the board)
@@ -93,8 +95,10 @@ mit: **Monitor‑Modus und rohe 802.11‑Frame‑Injection** über einen Communi
 - `ui/` — statisches Frontend (`index.html`), kein Bundler.
 - `src-tauri/` — die Rust‑Crate: `src/main.rs` registriert Befehle,
   `tauri.conf.json` verweist `frontendDist` auf `../ui`.
-- `tools/nexmon-monitor/` — das WLAN‑Werkzeug und die nexmon‑**Patch‑Quellen** für
-  Firmware `7.35.252.108` (siehe dessen `PORT-NOTES.md`).
+- `tools/nexmon-monitor/` — ein **git‑Submodul** → das
+  [NS‑Nexmon](https://github.com/Nof4t3/NS-Nexmon)‑Projekt: das WLAN‑Werkzeug und
+  die nexmon‑**Patch‑Quellen** für Firmware `7.35.252.108` (siehe dessen
+  `patch/PORT-NOTES.md`). Mit `--recursive` klonen.
 - `docs/` — die Monitor‑Modus‑Dokumentation.
 
 ### Bauen & starten (auf dem Board)
@@ -140,8 +144,10 @@ injection de trames 802.11 brutes**, via un port nexmon communautaire.
 - `ui/` — frontend statique (`index.html`), sans bundler.
 - `src-tauri/` — la crate Rust : `src/main.rs` enregistre les commandes,
   `tauri.conf.json` pointe `frontendDist` sur `../ui`.
-- `tools/nexmon-monitor/` — l'outillage Wi‑Fi et les **sources du patch** nexmon
-  pour le firmware `7.35.252.108` (voir son `PORT-NOTES.md`).
+- `tools/nexmon-monitor/` — un **sous‑module git** → le projet
+  [NS‑Nexmon](https://github.com/Nof4t3/NS-Nexmon) : l'outillage Wi‑Fi et les
+  **sources du patch** nexmon pour le firmware `7.35.252.108` (voir son
+  `patch/PORT-NOTES.md`). Cloner avec `--recursive`.
 - `docs/` — la documentation du mode moniteur.
 
 ### Build & lancement (sur la carte)

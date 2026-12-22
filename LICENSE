@@ -5,7 +5,7 @@ EN — NSDeck is distributed under the **GNU General Public License version 3 (G
 The Wi‑Fi tooling and patch sources under `tools/nexmon-monitor/` are a derivative work
 of **nexmon** (https://github.com/seemoo-lab/nexmon, © NexMon Team) and are covered by
 the same GPLv3 together with the additional conditions stated in the nexmon source file
-headers (each `.c`/`.h` under `patch-*/` carries the original NexMon notice). You may
+headers (each `.c`/`.h` under `patch/` carries the original NexMon notice). You may
 redistribute and/or modify this project under those terms. It comes with ABSOLUTELY NO
 WARRANTY. Full GPLv3 text: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,7 +13,7 @@ DE — NSDeck wird unter der **GNU General Public License Version 3 (GPLv3)** ve
 Das WLAN‑Werkzeug und die Patch‑Quellen unter `tools/nexmon-monitor/` sind ein
 abgeleitetes Werk von **nexmon** (https://github.com/seemoo-lab/nexmon, © NexMon Team)
 und unterliegen derselben GPLv3 zusammen mit den zusätzlichen Bedingungen in den
-nexmon‑Quelltext‑Kopfzeilen (jede `.c`/`.h` unter `patch-*/` trägt den ursprünglichen
+nexmon‑Quelltext‑Kopfzeilen (jede `.c`/`.h` unter `patch/` trägt den ursprünglichen
 NexMon‑Hinweis). Weitergabe und/oder Änderung sind unter diesen Bedingungen erlaubt. Es
 besteht KEINERLEI GARANTIE. Vollständiger GPLv3‑Text:
 https://www.gnu.org/licenses/gpl-3.0.html
@@ -22,7 +22,7 @@ FR — NSDeck est distribué selon la **Licence publique générale GNU version 
 L'outillage Wi‑Fi et les sources du patch sous `tools/nexmon-monitor/` sont une œuvre
 dérivée de **nexmon** (https://github.com/seemoo-lab/nexmon, © NexMon Team) et sont
 couverts par la même GPLv3, avec les conditions additionnelles figurant dans les
-en‑têtes des fichiers source de nexmon (chaque `.c`/`.h` sous `patch-*/` porte la notice
+en‑têtes des fichiers source de nexmon (chaque `.c`/`.h` sous `patch/` porte la notice
 NexMon d'origine). Vous pouvez redistribuer et/ou modifier ce projet selon ces termes.
 Il est fourni SANS AUCUNE GARANTIE. Texte complet de la GPLv3 :
 https://www.gnu.org/licenses/gpl-3.0.html
