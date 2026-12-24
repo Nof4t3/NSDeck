@@ -14,6 +14,7 @@ mod handshake;
 mod iio;
 mod inject;
 mod inspect;
+mod mdk;
 mod monitor;
 mod pmkid;
 mod probes;
@@ -289,6 +290,10 @@ fn main() {
             pmkid::pmkid_solicit,
             beaconflood::beaconflood_start,
             beaconflood::beaconflood_stop,
+            mdk::mdk_auth_flood_start,
+            mdk::mdk_auth_flood_stop,
+            mdk::mdk_probe_brute,
+            mdk::mdk_stop,
             wps::wps_scan,
             set_last_view,
             get_last_view,

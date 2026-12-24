@@ -1697,6 +1697,7 @@
     wireBtSpoof(root);
     wireRogueAp(root);
     wirePmkid(root);
+    wireSsidBrute(root);
     updateLive(root);
     handlePendingAction(root);
   }
@@ -1991,11 +1992,11 @@
 
   function updateLive(root) {
     const live = root.querySelector("#live-indicator");
-    if (live) live.textContent = (wifi.deauthOn || wifi.handshakeOn || wifi.beaconOn) ? "EN COURS" : "EN ATTENTE";
+    if (live) live.textContent = (wifi.deauthOn || wifi.handshakeOn || wifi.beaconOn || wifi.authfloodOn) ? "EN COURS" : "EN ATTENTE";
   }
 
   async function releaseMonitorIfIdle() {
-    if (!wifi.deauthOn && !wifi.handshakeOn && !wifi.beaconOn) { try { await invoke("monitor_off"); } catch (_) {} }
+    if (!wifi.deauthOn && !wifi.handshakeOn && !wifi.beaconOn && !wifi.authfloodOn) { try { await invoke("monitor_off"); } catch (_) {} }
   }
 
   async function toggleDeauth(root, el) {
@@ -2068,6 +2069,59 @@
     }
   }
 
+  // F4 (volet actif, suite) — auth flood (équivalent mdk4 a). Mode persistant (toggle),
+  // même schéma que le beacon flood : vise le BSSID courant, prend la radio tant qu'actif.
+  async function toggleAuthFlood(root, el) {
+    if (wifi.authfloodOn) {
+      try { await invoke("mdk_auth_flood_stop"); } catch (_) {}
+      wifi.authfloodOn = false; setTileActive(el, false); updateLive(root); releaseMonitorIfIdle();
+      return;
+    }
+    if (!wifi.target) { toast("Sélectionnez une cible dans le Scanner"); return; }
+    try {
+      if (!wifi.authfloodUnlisten) {
+        wifi.authfloodUnlisten = listen("nsdeck-authflood", (ev) => {
+          const c = root.querySelector("#packet-counter");
+          if (c) c.textContent = Number(ev.payload.sent || 0).toLocaleString("fr-FR");
+        });
+      }
+      setTileActive(el, true, "DÉMARRAGE");
+      toast("Mode moniteur + injection… (~15 s)");
+      await invoke("mdk_auth_flood_start", { bssid: wifi.target.bssid, channel: wifi.target.channel });
+      wifi.authfloodOn = true; setTileActive(el, true, "ACTIF"); updateLive(root);
+    } catch (e) {
+      setTileActive(el, false); toast(`Auth flood : ${e}`);
+    }
+  }
+
+  // F4 (volet actif, suite) — brute de SSID caché (équivalent mdk4 p). Action ponctuelle
+  // (pas un toggle persistant) : envoie toute la wordlist puis s'arrête d'elle-même.
+  function wireSsidBrute(root) {
+    const btn = root.querySelector("#ssidbrute-start-btn");
+    const status = root.querySelector("#ssidbrute-status");
+    const wordlistEl = root.querySelector("#ssidbrute-wordlist");
+    if (!btn || btn.dataset.wired) return;
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", async () => {
+      if (!wifi.target) { toast("Sélectionnez une cible dans le Scanner"); return; }
+      const wordlist = (wordlistEl && wordlistEl.value || "")
+        .split("\n").map((s) => s.trim()).filter(Boolean);
+      if (!wordlist.length) { toast("Entrez au moins un SSID candidat"); return; }
+      btn.disabled = true;
+      if (status) status.textContent = "Envoi…";
+      try {
+        const sent = await invoke("mdk_probe_brute", { bssid: wifi.target.bssid, wordlist });
+        if (status) status.textContent = `${sent} requêtes envoyées.`;
+        toast("Brute de SSID lancée — vérifiez la capture handshake.");
+      } catch (error) {
+        if (status) status.textContent = "";
+        toast(`Brute de SSID impossible : ${error}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
   function countEapol(root, payload) {
     const pkts = payload.packets || [];
     pkts.forEach((p) => { if (classifyProto(p).filter === "EAPOL") wifi.eapol += 1; });
@@ -2079,8 +2133,9 @@
     try { await invoke("deauth_stop"); } catch (_) {}
     try { await invoke("capture_stop"); } catch (_) {}
     try { await invoke("beaconflood_stop"); } catch (_) {}
+    try { await invoke("mdk_stop"); } catch (_) {}
     try { await invoke("monitor_off"); } catch (_) {}
-    wifi.deauthOn = false; wifi.handshakeOn = false; wifi.beaconOn = false; wifi.deauthClient = null;
+    wifi.deauthOn = false; wifi.handshakeOn = false; wifi.beaconOn = false; wifi.authfloodOn = false; wifi.deauthClient = null;
     root.querySelectorAll(".module-tile").forEach((t) => setTileActive(t, false));
     setClientDeauthUi(root, null);
     updateLive(root);
@@ -2113,6 +2168,7 @@
     if (kind === "handshake") return toggleHandshake(root, el);
     if (kind === "btle") return toggleBtle(root, el);
     if (kind === "beacon") return toggleBeaconFlood(root, el);
+    if (kind === "authflood") return toggleAuthFlood(root, el);
     setTileActive(el, false);
     toast("Module « " + kind + " » : à venir");
   };

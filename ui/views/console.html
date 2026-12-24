@@ -100,6 +100,19 @@
 <p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">Écoute requêtes clients</p>
 </div>
 </button>
+<!-- Tuile 4b : Auth Flood (F4 volet actif, équivalent mdk4 a) -->
+<button class="module-tile min-h-[112px] p-4 rounded-xl bg-surface-container-high text-left flex flex-col justify-between gap-3 active:scale-95 transition-all duration-150" data-active="false" onclick="toggleModule(this, 'authflood')" type="button">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="report">report</span>
+</div>
+<span class="status-badge px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PRÊT</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Auth Flood</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">Sature la table de clients de l'AP cible</p>
+</div>
+</button>
 <!-- Tuile 5 : BTLE Jam / Spoof -->
 <button class="module-tile min-h-[112px] p-4 rounded-xl bg-surface-container-high text-left flex flex-col justify-between gap-3 active:scale-95 transition-all duration-150 sm:col-span-2 xl:col-span-2" data-active="false" onclick="toggleModule(this, 'btle')" type="button">
 <div class="flex items-start justify-between w-full">
@@ -159,6 +172,16 @@
 <div class="flex items-center gap-3">
 <button id="pmkid-solicit-btn" type="button" class="min-h-[48px] px-4 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md">Solliciter PMKID</button>
 <span id="pmkid-status" class="font-data-sm text-data-sm text-on-surface-variant"></span>
+</div>
+</div>
+<!-- F4 (volet actif, suite) : brute de SSID caché (équivalent mdk4 p) -->
+<div class="sm:col-span-2 xl:col-span-3 p-4 rounded-xl bg-surface-container-high flex flex-col gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Brute de SSID caché</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant">Envoie une requête de sondage dirigée par SSID candidat (un par ligne) vers la cible : un AP qui masque son SSID répond quand même si on le nomme correctement. Démarrez d'abord « Capture Handshake » pour voir une éventuelle réponse révélant le vrai SSID.</p>
+<textarea id="ssidbrute-wordlist" rows="3" placeholder="Un SSID candidat par ligne" class="w-full px-3 py-2 rounded-lg bg-surface-container text-on-surface font-data-md text-data-md placeholder:text-on-surface-variant"></textarea>
+<div class="flex items-center gap-3">
+<button id="ssidbrute-start-btn" type="button" class="min-h-[48px] px-4 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md">Lancer la brute</button>
+<span id="ssidbrute-status" class="font-data-sm text-data-sm text-on-surface-variant"></span>
 </div>
 </div>
 </section>
