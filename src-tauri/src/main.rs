@@ -1,6 +1,7 @@
 // NSDeck — Tauri 2. Coquille + cockpit capteurs (IMU ICM-40607 via IIO).
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod beaconflood;
 mod bt;
 mod btdecode;
 mod btdecode_uuids;
@@ -14,6 +15,7 @@ mod iio;
 mod inject;
 mod inspect;
 mod monitor;
+mod pmkid;
 mod probes;
 mod rogue_ap;
 mod rumble;
@@ -284,6 +286,9 @@ fn main() {
             handshake_check,
             crackexport::export_22000,
             probes::probe_harvest,
+            pmkid::pmkid_solicit,
+            beaconflood::beaconflood_start,
+            beaconflood::beaconflood_stop,
             wps::wps_scan,
             set_last_view,
             get_last_view,

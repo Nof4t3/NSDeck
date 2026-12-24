@@ -152,6 +152,15 @@
 <button id="ap-stop-btn" type="button" class="min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md">Arrêter</button>
 </div>
 </div>
+<!-- F1b : PMKID actif / clientless -->
+<div class="sm:col-span-2 xl:col-span-3 p-4 rounded-xl bg-surface-container-high flex flex-col gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Solliciter PMKID (actif / clientless)</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant">Envoie Authentication + Association Request vers la cible pour provoquer un EAPOL M1 sans attendre un vrai client. Démarrez d'abord « Capture Handshake » pour enregistrer une éventuelle réponse. ⚠️ Fonctionne seulement contre les AP qui calculent le PMKID dès la première association (pas tous).</p>
+<div class="flex items-center gap-3">
+<button id="pmkid-solicit-btn" type="button" class="min-h-[48px] px-4 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md">Solliciter PMKID</button>
+<span id="pmkid-status" class="font-data-sm text-data-sm text-on-surface-variant"></span>
+</div>
+</div>
 </section>
 <!-- Panneau de suivi en temps réel épuré -->
 <aside class="lg:col-span-4 bg-surface-container-low rounded-xl p-4 flex flex-col gap-4">

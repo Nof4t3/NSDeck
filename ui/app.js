@@ -1696,6 +1696,7 @@
     ensureClientsPanel(root);
     wireBtSpoof(root);
     wireRogueAp(root);
+    wirePmkid(root);
     updateLive(root);
     handlePendingAction(root);
   }
@@ -1772,6 +1773,32 @@
         toast(`Arrêt impossible : ${error}`);
       } finally {
         stopBtn.disabled = false;
+      }
+    });
+  }
+
+  // F1b — PMKID actif/clientless : sollicite la cible courante (wifi.target) par une rafale
+  // d'Authentication+Association Request ; l'éventuelle réponse est captée par la capture
+  // handshake déjà en cours (ailleurs dans cette vue), pas démarrée ici.
+  function wirePmkid(root) {
+    const btn = root.querySelector("#pmkid-solicit-btn");
+    const status = root.querySelector("#pmkid-status");
+    if (!btn || btn.dataset.wired) return;
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", async () => {
+      if (!wifi.target) { toast("Sélectionnez une cible dans le Scanner"); return; }
+      if (!wifi.target.ssid) { toast("SSID masqué : la sollicitation a besoin du SSID en clair."); return; }
+      btn.disabled = true;
+      if (status) status.textContent = "Envoi…";
+      try {
+        const sent = await invoke("pmkid_solicit", { bssid: wifi.target.bssid, ssid: wifi.target.ssid, rounds: 5 });
+        if (status) status.textContent = `${sent} sollicitations envoyées.`;
+        toast("PMKID sollicité — vérifiez la capture handshake.");
+      } catch (error) {
+        if (status) status.textContent = "";
+        toast(`Sollicitation impossible : ${error}`);
+      } finally {
+        btn.disabled = false;
       }
     });
   }
@@ -1964,11 +1991,11 @@
 
   function updateLive(root) {
     const live = root.querySelector("#live-indicator");
-    if (live) live.textContent = (wifi.deauthOn || wifi.handshakeOn) ? "EN COURS" : "EN ATTENTE";
+    if (live) live.textContent = (wifi.deauthOn || wifi.handshakeOn || wifi.beaconOn) ? "EN COURS" : "EN ATTENTE";
   }
 
   async function releaseMonitorIfIdle() {
-    if (!wifi.deauthOn && !wifi.handshakeOn) { try { await invoke("monitor_off"); } catch (_) {} }
+    if (!wifi.deauthOn && !wifi.handshakeOn && !wifi.beaconOn) { try { await invoke("monitor_off"); } catch (_) {} }
   }
 
   async function toggleDeauth(root, el) {
@@ -2016,6 +2043,31 @@
     }
   }
 
+  // F4 (volet actif) — beacon flood (SSID aléatoires). Mode persistant (toggle), comme le
+  // deauth : prend la radio tant qu'actif, canal de la cible si choisie sinon canal courant.
+  async function toggleBeaconFlood(root, el) {
+    if (wifi.beaconOn) {
+      try { await invoke("beaconflood_stop"); } catch (_) {}
+      wifi.beaconOn = false; setTileActive(el, false); updateLive(root); releaseMonitorIfIdle();
+      return;
+    }
+    try {
+      if (!wifi.beaconUnlisten) {
+        wifi.beaconUnlisten = listen("nsdeck-beaconflood", (ev) => {
+          const c = root.querySelector("#packet-counter");
+          if (c) c.textContent = Number(ev.payload.sent || 0).toLocaleString("fr-FR");
+        });
+      }
+      const channel = (wifi.target && wifi.target.channel) || wifi.channel;
+      setTileActive(el, true, "DÉMARRAGE");
+      toast("Mode moniteur + injection… (~15 s)");
+      await invoke("beaconflood_start", { channel });
+      wifi.beaconOn = true; setTileActive(el, true, "ACTIF"); updateLive(root);
+    } catch (e) {
+      setTileActive(el, false); toast(`Beacon flood : ${e}`);
+    }
+  }
+
   function countEapol(root, payload) {
     const pkts = payload.packets || [];
     pkts.forEach((p) => { if (classifyProto(p).filter === "EAPOL") wifi.eapol += 1; });
@@ -2026,8 +2078,9 @@
   async function emergencyStopAll(root) {
     try { await invoke("deauth_stop"); } catch (_) {}
     try { await invoke("capture_stop"); } catch (_) {}
+    try { await invoke("beaconflood_stop"); } catch (_) {}
     try { await invoke("monitor_off"); } catch (_) {}
-    wifi.deauthOn = false; wifi.handshakeOn = false; wifi.deauthClient = null;
+    wifi.deauthOn = false; wifi.handshakeOn = false; wifi.beaconOn = false; wifi.deauthClient = null;
     root.querySelectorAll(".module-tile").forEach((t) => setTileActive(t, false));
     setClientDeauthUi(root, null);
     updateLive(root);
@@ -2059,6 +2112,7 @@
     if (kind === "deauth") return toggleDeauth(root, el);
     if (kind === "handshake") return toggleHandshake(root, el);
     if (kind === "btle") return toggleBtle(root, el);
+    if (kind === "beacon") return toggleBeaconFlood(root, el);
     setTileActive(el, false);
     toast("Module « " + kind + " » : à venir");
   };
