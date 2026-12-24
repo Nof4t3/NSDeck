@@ -657,24 +657,36 @@ fn smp_code_name(code: u8) -> &'static str {
     }
 }
 
+const HEX_DIGITS: &[u8; 16] = b"0123456789abcdef";
+
 /// Dump hexadécimal canonique (offset, 16 octets/ligne, colonne ASCII) d'une trame.
+///
+/// Écrit les octets directement (table de nibbles), sans `format!` par octet ni par ligne :
+/// une capture volumineuse (ex. 50 000 trames ACL) sinon alloue/libère des millions de
+/// `String` jetables rien que pour un dump souvent jamais regardé (docs/revue-performance.md §1).
 fn hexdump(bytes: &[u8]) -> String {
-    let mut out = String::new();
+    use std::fmt::Write as _;
+    let lines = bytes.len().div_ceil(16);
+    let mut out = String::with_capacity(lines * 68);
+    let mut hex = String::with_capacity(49);
+    let mut ascii = String::with_capacity(16);
     for (i, chunk) in bytes.chunks(16).enumerate() {
-        let mut hex = String::new();
-        let mut ascii = String::new();
+        hex.clear();
+        ascii.clear();
         for (j, &byte) in chunk.iter().enumerate() {
             if j == 8 {
                 hex.push(' ');
             }
-            hex.push_str(&format!("{byte:02x} "));
+            hex.push(HEX_DIGITS[(byte >> 4) as usize] as char);
+            hex.push(HEX_DIGITS[(byte & 0x0f) as usize] as char);
+            hex.push(' ');
             ascii.push(if (0x20..0x7f).contains(&byte) {
                 byte as char
             } else {
                 '.'
             });
         }
-        out.push_str(&format!("{:04x}  {:<49} {}\n", i * 16, hex, ascii));
+        let _ = write!(out, "{:04x}  {:<49} {}\n", i * 16, hex, ascii);
     }
     out
 }
@@ -983,6 +995,23 @@ pub fn uuid_name(uuid: &str) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hexdump_formats_two_lines_with_offset_padding_and_ascii() {
+        let mut bytes: Vec<u8> = (0u8..20).collect(); // 20 o -> 2 lignes (16 + 4)
+        bytes[1] = b'A'; // 0x41, imprimable
+        let out = hexdump(&bytes);
+        let lines: Vec<&str> = out.lines().collect();
+        assert_eq!(lines.len(), 2);
+        assert!(lines[0].starts_with("0000  00 41 02 03 04 05 06 07  08 09 0a 0b 0c 0d 0e 0f "));
+        assert!(lines[0].ends_with(".A.............."));
+        assert!(lines[1].starts_with("0010  10 11 12 13"));
+    }
+
+    #[test]
+    fn hexdump_empty_input_produces_empty_string() {
+        assert_eq!(hexdump(&[]), "");
+    }
 
     /// Construit un conteneur btsnoop minimal en mémoire à partir d'enregistrements
     /// `(flags, time_us, payload)`.
