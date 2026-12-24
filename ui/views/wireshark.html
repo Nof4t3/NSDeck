@@ -1,0 +1,214 @@
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface flex justify-between items-center w-full px-6 py-3 sticky top-0 z-40">
+<!-- Leading Brand Anchor -->
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container-high text-primary">
+<span class="material-symbols-outlined">radar</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-on-surface">NSDeck</span>
+<span class="hidden sm:inline text-label-md font-label-md text-on-surface-variant">• Wireshark Lite</span>
+</div>
+</div>
+<!-- Segmented Mode Selector -->
+<nav aria-label="Capture Mode" class="hidden md:flex items-center bg-surface-container p-1 rounded-xl gap-1">
+<button class="mode-btn px-4 py-2 rounded-lg text-label-md font-label-md bg-surface-container-high text-primary ring-2 ring-primary cyan-halo transition-all duration-150" type="button">
+        WIFI 2.4/5G
+      </button>
+<button class="mode-btn px-4 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant transition-all duration-150" type="button">
+        BT / BTLE
+      </button>
+<button class="mode-btn px-4 py-2 rounded-lg text-label-md font-label-md text-on-surface-variant transition-all duration-150" type="button">
+        DUAL
+      </button>
+</nav>
+<!-- Trailing Horizon OS Status Actions -->
+<div class="flex items-center gap-3 text-on-surface-variant">
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[18px]">wifi</span>
+<span class="hidden lg:inline font-data-sm text-data-sm text-on-surface">wlan0mon</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span class="font-data-md text-data-md text-on-surface">14:22</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-tertiary text-[18px]">battery_5_bar</span>
+<span class="font-data-md text-data-md text-on-surface">87%</span>
+</div>
+<button aria-label="Settings" class="w-11 h-11 flex items-center justify-center rounded-full bg-surface-container-high text-on-surface-variant active:ring-2 active:ring-primary transition-all duration-150" type="button">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 w-full max-w-[1600px] mx-auto px-6 pt-2 pb-28 grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Left Large Tile (60% -> 7 cols on 12-col grid) -->
+<section class="bg-surface-container-high rounded-xl p-4 flex flex-col gap-4 min-h-[480px] lg:col-span-12">
+<!-- Tile Header & Filter Pills -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container animate-pulse"></span>
+<h1 class="font-label-lg text-label-lg text-on-surface tracking-wide">PACKET CAPTURE • LIVE STREAM</h1>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-lg">CH 06 (2437 MHz)</span>
+</div>
+<!-- Filter Pills -->
+<div aria-label="Protocol Filters" class="flex flex-wrap items-center gap-2" role="group">
+<button class="filter-pill px-3.5 py-2 min-h-[36px] rounded-full font-label-md text-label-md bg-surface-container text-primary ring-2 ring-primary cyan-halo transition-all duration-150" type="button">ALL</button>
+<button class="filter-pill px-3.5 py-2 min-h-[36px] rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all duration-150" type="button">BEACON</button>
+<button class="filter-pill px-3.5 py-2 min-h-[36px] rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all duration-150" type="button">PROBE</button>
+<button class="filter-pill px-3.5 py-2 min-h-[36px] rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all duration-150" type="button">DEAUTH</button>
+<button class="filter-pill px-3.5 py-2 min-h-[36px] rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all duration-150" type="button">EAPOL</button>
+<button class="filter-pill px-3.5 py-2 min-h-[36px] rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant transition-all duration-150" type="button">BLE ADV</button>
+</div>
+</div>
+<!-- Packet Table -->
+<div class="flex-1 overflow-x-auto rounded-lg bg-surface-container">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-on-surface-variant font-label-sm text-label-sm border-b border-outline-variant/30">
+<th class="py-3 px-3">NO.</th>
+<th class="py-3 px-3">TIME</th>
+<th class="py-3 px-3">PROTO</th>
+<th class="py-3 px-3">SOURCE / MAC</th>
+<th class="py-3 px-3">RSSI</th>
+<th class="py-3 px-3">INFO</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-data-md text-data-md">
+<!-- Row 139 -->
+<tr class="packet-row min-h-[52px] cursor-pointer transition-colors">
+<td class="py-3.5 px-3 text-on-surface-variant">139</td>
+<td class="py-3.5 px-3 text-on-surface-variant">14:21:58.104</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-container/20 text-tertiary">802.11</span>
+</td>
+<td class="py-3.5 px-3 text-on-surface">A4:3B:8C:12:9F:01</td>
+<td class="py-3.5 px-3 text-tertiary">-48 dBm</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-on-surface truncate max-w-[200px]">Beacon frame, SSID="Horizon_5G"</td>
+</tr>
+<!-- Row 140 -->
+<tr class="packet-row min-h-[52px] cursor-pointer transition-colors">
+<td class="py-3.5 px-3 text-on-surface-variant">140</td>
+<td class="py-3.5 px-3 text-on-surface-variant">14:21:58.412</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container/20 text-primary">BLE_ADV</span>
+</td>
+<td class="py-3.5 px-3 text-on-surface">D8:F1:5B:44:2E:9A</td>
+<td class="py-3.5 px-3 text-on-surface-variant">-64 dBm</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-on-surface truncate max-w-[200px]">ADV_IND (Joy-Con L)</td>
+</tr>
+<!-- Row 141 -->
+<tr class="packet-row min-h-[52px] cursor-pointer transition-colors">
+<td class="py-3.5 px-3 text-on-surface-variant">141</td>
+<td class="py-3.5 px-3 text-on-surface-variant">14:21:59.008</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-container/20 text-tertiary">802.11</span>
+</td>
+<td class="py-3.5 px-3 text-on-surface">7C:BB:8A:91:04:C2</td>
+<td class="py-3.5 px-3 text-tertiary">-52 dBm</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-on-surface truncate max-w-[200px]">Probe Request, SSID=Broadcast</td>
+</tr>
+<!-- Row 142 (Selected with Cyan Halo) -->
+<tr class="packet-row min-h-[52px] bg-surface-container-highest ring-2 ring-inset ring-primary cyan-halo cursor-pointer transition-colors">
+<td class="py-3.5 px-3 text-primary font-semibold">142</td>
+<td class="py-3.5 px-3 text-on-surface">14:21:59.245</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-error-container/40 text-error">EAPOL</span>
+</td>
+<td class="py-3.5 px-3 text-primary font-semibold">98:B6:E9:33:1A:70</td>
+<td class="py-3.5 px-3 text-tertiary">-41 dBm</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-on-surface font-medium truncate max-w-[200px]">Key (Message 2 of 4)</td>
+</tr>
+<!-- Row 143 -->
+<tr class="packet-row min-h-[52px] cursor-pointer transition-colors">
+<td class="py-3.5 px-3 text-on-surface-variant">143</td>
+<td class="py-3.5 px-3 text-on-surface-variant">14:21:59.890</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container/30 text-secondary">DEAUTH</span>
+</td>
+<td class="py-3.5 px-3 text-on-surface">00:1A:2B:3C:4D:5E</td>
+<td class="py-3.5 px-3 text-secondary">-71 dBm</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-on-surface truncate max-w-[200px]">Deauthentication (Reason 7)</td>
+</tr>
+<!-- Row 144 -->
+<tr class="packet-row min-h-[52px] cursor-pointer transition-colors">
+<td class="py-3.5 px-3 text-on-surface-variant">144</td>
+<td class="py-3.5 px-3 text-on-surface-variant">14:22:00.115</td>
+<td class="py-3.5 px-3">
+<span class="px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container/20 text-primary">GATT</span>
+</td>
+<td class="py-3.5 px-3 text-on-surface">D8:F1:5B:44:2E:9A</td>
+<td class="py-3.5 px-3 text-on-surface-variant">-63 dBm</td>
+<td class="py-3.5 px-3 font-body-md text-body-md text-on-surface truncate max-w-[200px]">Read Response, Handle 0x001A</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Right Column (40% -> 5 cols on 12-col grid) -->
+
+</main>
+<!-- BottomNavBar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface-container dark:bg-surface-container rounded-t-xl px-6 py-3 flex flex-wrap justify-between items-center gap-4">
+<!-- Left Telemetry Meter -->
+<div class="hidden xl:flex items-center gap-3 font-data-sm text-data-sm text-on-surface-variant bg-surface-container-high px-3.5 py-2 rounded-lg">
+<span>PKTS: <strong class="text-on-surface">1,420</strong></span>
+<span class="text-outline-variant">|</span>
+<span>RATE: <strong class="text-primary">64/s</strong></span>
+<span class="text-outline-variant">|</span>
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<strong class="text-tertiary">RX</strong>
+</span>
+</div>
+<!-- Center Circular Horizon OS Action Bar -->
+<div class="flex justify-center items-center gap-4 mx-auto">
+<!-- REC (Active in Switch Red) -->
+<button class="flex flex-col items-center justify-center gap-1 group" type="button">
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container ring-2 ring-primary cyan-halo rounded-full p-3 w-12 h-12 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary">REC</span>
+</button>
+<!-- Stop -->
+<button class="flex flex-col items-center justify-center gap-1 group" type="button">
+<div class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 w-12 h-12 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">stop</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stop</span>
+</button>
+<!-- Pause -->
+<button class="flex flex-col items-center justify-center gap-1 group" type="button">
+<div class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 w-12 h-12 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">pause</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pause</span>
+</button>
+<!-- Channel -->
+<button class="flex flex-col items-center justify-center gap-1 group" type="button">
+<div class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 w-12 h-12 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">settings_input_antenna</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Channel</span>
+</button>
+<!-- Filters -->
+<button class="flex flex-col items-center justify-center gap-1 group" type="button">
+<div class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 w-12 h-12 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">filter_alt</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Filters</span>
+</button>
+<!-- Save PCAP -->
+<button class="flex flex-col items-center justify-center gap-1 group" type="button">
+<div class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-on-surface-variant dark:text-on-surface-variant rounded-full p-3 w-12 h-12 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">save</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Save PCAP</span>
+</button>
+</div>
+<!-- Right Spacer for visual balance on wide screens -->
+<div class="hidden xl:block w-[210px]"></div>
+</footer>

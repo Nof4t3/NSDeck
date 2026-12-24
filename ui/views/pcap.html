@@ -1,0 +1,327 @@
+<!-- TopAppBar (Horizon OS Header) -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-2 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">radar</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">NSDeck Wireshark Lite</span>
+<span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Fichiers PCAP &amp; Réglages</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-data-sm text-data-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">sd_card</span>
+<span>SD: 14.2 Go libres</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Wi-Fi" class="min-h-[48px] min-w-[48px] flex items-center justify-center rounded-full text-on-surface-variant transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">wifi</span>
+</button>
+<div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-on-surface-variant font-data-md text-data-md">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+<span>14:32</span>
+</div>
+<div class="hidden sm:flex items-center gap-1 px-3 py-1.5 rounded-full text-tertiary font-data-md text-data-md">
+<span class="material-symbols-outlined text-[18px]">battery_5_bar</span>
+<span>84%</span>
+</div>
+<button aria-label="Paramètres" class="min-h-[48px] min-w-[48px] flex items-center justify-center bg-primary-container text-on-primary-container rounded-full px-3 py-1 horizon-halo transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main 2-Column Workspace (Optimized for 1280x720 Handheld Touch) -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-4 pb-28">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- Left Column: Liste tactile des captures enregistrées (.pcap / .hc22000) -->
+<section class="lg:col-span-7 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Captures Enregistrées</h1>
+<p class="font-data-sm text-data-sm text-on-surface-variant">4 fichiers • 48.6 Mo utilisés sur /switch/nsdeck/captures/</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="filter-pill min-h-[40px] px-4 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md transition-all active:scale-95" type="button">Tous</button>
+<button class="filter-pill min-h-[40px] px-4 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all active:scale-95" type="button">.pcap</button>
+<button class="filter-pill min-h-[40px] px-4 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-all active:scale-95" type="button">.hc22000</button>
+</div>
+</div>
+<!-- Capture List -->
+<div class="flex flex-col gap-3" id="capture-list">
+<!-- Capture Item 1 (Selected with Horizon OS Cyan Halo) -->
+<article class="capture-card bg-surface-container-high rounded-xl p-4 ring-2 ring-primary-container horizon-halo transition-all duration-150 cursor-pointer">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-data-lg text-data-lg text-on-surface">capture_wlan0mon_20250224.pcap</span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-data-sm text-data-sm">802.11</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-data-sm text-data-sm">
+<span>24 Fév 2025 • 14:18</span>
+<span>•</span>
+<span>24.8 Mo</span>
+<span>•</span>
+<span class="text-primary">18,420 trames</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="min-h-[48px] px-4 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-1.5 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Ouvrir</span>
+</button>
+<button aria-label="Exporter" class="min-h-[48px] min-w-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="hidden sm:inline">Exporter</span>
+</button>
+<button aria-label="Supprimer" class="min-h-[48px] min-w-[48px] rounded-lg bg-surface-container text-error flex items-center justify-center transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Capture Item 2 -->
+<article class="capture-card bg-surface-container-high rounded-xl p-4 transition-all duration-150 cursor-pointer">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-data-lg text-data-lg text-on-surface">handshake_lab01_ch6.hc22000</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary/15 text-primary font-data-sm text-data-sm">EAPOL</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-data-sm text-data-sm">
+<span>24 Fév 2025 • 12:05</span>
+<span>•</span>
+<span>1.2 Mo</span>
+<span>•</span>
+<span class="text-primary">42 trames</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="min-h-[48px] px-4 rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Ouvrir</span>
+</button>
+<button aria-label="Exporter" class="min-h-[48px] min-w-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="hidden sm:inline">Exporter</span>
+</button>
+<button aria-label="Supprimer" class="min-h-[48px] min-w-[48px] rounded-lg bg-surface-container text-error flex items-center justify-center transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Capture Item 3 -->
+<article class="capture-card bg-surface-container-high rounded-xl p-4 transition-all duration-150 cursor-pointer">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-data-lg text-data-lg text-on-surface">ble_scan_joycon_l.pcap</span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-data-sm text-data-sm">BLE</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-data-sm text-data-sm">
+<span>23 Fév 2025 • 21:44</span>
+<span>•</span>
+<span>8.4 Mo</span>
+<span>•</span>
+<span class="text-primary">6,110 trames</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="min-h-[48px] px-4 rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Ouvrir</span>
+</button>
+<button aria-label="Exporter" class="min-h-[48px] min-w-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="hidden sm:inline">Exporter</span>
+</button>
+<button aria-label="Supprimer" class="min-h-[48px] min-w-[48px] rounded-lg bg-surface-container text-error flex items-center justify-center transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Capture Item 4 -->
+<article class="capture-card bg-surface-container-high rounded-xl p-4 transition-all duration-150 cursor-pointer">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-data-lg text-data-lg text-on-surface">deauth_audit_lab02.pcap</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/25 text-secondary font-data-sm text-data-sm">DEAUTH</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-data-sm text-data-sm">
+<span>22 Fév 2025 • 16:30</span>
+<span>•</span>
+<span>14.2 Mo</span>
+<span>•</span>
+<span class="text-primary">11,050 trames</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="min-h-[48px] px-4 rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg flex items-center gap-1.5 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<span>Ouvrir</span>
+</button>
+<button aria-label="Exporter" class="min-h-[48px] min-w-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-1 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="hidden sm:inline">Exporter</span>
+</button>
+<button aria-label="Supprimer" class="min-h-[48px] min-w-[48px] rounded-lg bg-surface-container text-error flex items-center justify-center transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Right Column: Réglages matériel Nintendo Switch -->
+<section class="lg:col-span-5 flex flex-col gap-3">
+<div class="mb-1">
+<h2 class="font-headline-md text-headline-md text-on-surface">Réglages Matériel Switch</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant">Puce BCM4356 • L4T · nexmon</p>
+</div>
+<div class="bg-surface-container rounded-xl p-4 flex flex-col gap-4">
+<!-- Interface Radio -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Interface de capture</span>
+<div class="grid grid-cols-2 gap-2 bg-surface-container-lowest p-1.5 rounded-lg">
+<button class="iface-btn min-h-[48px] rounded-lg bg-primary-container text-on-primary-container font-data-lg text-data-lg flex items-center justify-center gap-2 horizon-halo transition-all active:scale-95" id="iface-wlan" type="button">
+<span class="material-symbols-outlined text-[18px]">wifi_tethering</span>
+<span>wlan0mon</span>
+</button>
+<button class="iface-btn min-h-[48px] rounded-lg text-on-surface-variant font-data-lg text-data-lg flex items-center justify-center gap-2 transition-all active:scale-95" id="iface-btle" type="button">
+<span class="material-symbols-outlined text-[18px]">bluetooth_searching</span>
+<span>btle0</span>
+</button>
+</div>
+</div>
+<!-- Mode Moniteur actif -->
+<div class="flex items-center justify-between min-h-[52px] px-3 py-2 rounded-lg bg-surface-container-high">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">visibility</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Mode Moniteur actif</span>
+<span class="font-data-sm text-data-sm text-tertiary">Injection &amp; promiscuous activés</span>
+</div>
+</div>
+<button aria-checked="true" class="w-14 h-8 rounded-full bg-primary-container p-1 flex items-center justify-end transition-all" id="monitor-toggle" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-on-primary-container shadow-sm"></span>
+</button>
+</div>
+<!-- Rotation auto (accéléromètre) -->
+<div class="flex items-center justify-between min-h-[52px] px-3 py-2 rounded-lg bg-surface-container-high">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">screen_rotation</span>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface">Rotation auto</span>
+<span class="font-data-sm text-data-sm text-tertiary">L'UI suit la tenue (IMU)</span>
+</div>
+</div>
+<button aria-checked="true" class="w-14 h-8 rounded-full bg-primary-container p-1 flex items-center justify-end transition-all" id="rotate-toggle" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-on-primary-container shadow-sm"></span>
+</button>
+</div>
+<!-- Canal par défaut -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Canal par défaut (2.4 / 5 GHz)</span>
+<span class="font-data-md text-data-md text-primary" id="channel-display">Canal 6 (2437 MHz)</span>
+</div>
+<div class="grid grid-cols-5 gap-2">
+<button class="ch-btn min-h-[48px] rounded-lg bg-surface-container-high text-on-surface-variant font-data-md text-data-md transition-all active:scale-95" data-ch="Canal 1 (2412 MHz)" type="button">Ch 1</button>
+<button class="ch-btn min-h-[48px] rounded-lg bg-primary-container text-on-primary-container font-data-md text-data-md horizon-halo transition-all active:scale-95" data-ch="Canal 6 (2437 MHz)" type="button">Ch 6</button>
+<button class="ch-btn min-h-[48px] rounded-lg bg-surface-container-high text-on-surface-variant font-data-md text-data-md transition-all active:scale-95" data-ch="Canal 11 (2462 MHz)" type="button">Ch 11</button>
+<button class="ch-btn min-h-[48px] rounded-lg bg-surface-container-high text-on-surface-variant font-data-md text-data-md transition-all active:scale-95" data-ch="Canal 36 (5180 MHz)" type="button">Ch 36</button>
+<button class="ch-btn min-h-[48px] rounded-lg bg-surface-container-high text-on-surface-variant font-data-md text-data-md transition-all active:scale-95" data-ch="Auto Hop (1-165)" type="button">Auto</button>
+</div>
+</div>
+<!-- Bascule Thème Clair/Sombre Horizon OS -->
+<div class="flex items-center justify-between min-h-[52px] px-3 py-2 rounded-lg bg-surface-container-high">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">contrast</span>
+<span class="font-body-md text-body-md text-on-surface">Thème Horizon OS</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded-full">
+<button class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm" type="button">Sombre</button>
+<button class="px-3 py-1.5 rounded-full text-on-surface-variant font-label-sm text-label-sm" type="button">Clair</button>
+</div>
+</div>
+<!-- Luminosité tactile -->
+<div class="flex flex-col gap-2 px-3 py-2 rounded-lg bg-surface-container-high">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">brightness_6</span>
+<span class="font-body-md text-body-md text-on-surface">Luminosité tactile</span>
+</div>
+<span class="font-data-md text-data-md text-primary" id="brightness-val">75%</span>
+</div>
+<input class="w-full h-2 bg-surface-container-lowest rounded-full appearance-none cursor-pointer" id="brightness-slider" max="100" min="15" type="range" value="75"/>
+</div>
+</div>
+<!-- Barre d'actions circulaires Horizon OS -->
+<div class="bg-surface-container rounded-xl p-3 flex items-center justify-around gap-2">
+<button class="flex flex-col items-center gap-1 group" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-outlined">upload_file</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Importer</span>
+</button>
+<button class="flex flex-col items-center gap-1 group" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-outlined">drive_folder_upload</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Exporter Tout</span>
+</button>
+<button class="flex flex-col items-center gap-1 group" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-outlined">cleaning_services</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Nettoyer</span>
+</button>
+<button class="flex flex-col items-center gap-1 group" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Retour</span>
+</button>
+<button class="flex flex-col items-center gap-1 group" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center transition-all active:scale-95">
+<span class="material-symbols-outlined">palette</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Thème</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component Shell) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-center items-center gap-4 px-6 py-2 bg-surface-container-lowest shadow-md">
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 min-w-[48px] min-h-[48px] transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-secondary">fiber_manual_record</span>
+<span class="font-label-sm text-label-sm">REC</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 min-w-[48px] min-h-[48px] transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined">stop</span>
+<span class="font-label-sm text-label-sm">Stop</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 min-w-[48px] min-h-[48px] transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined">pause</span>
+<span class="font-label-sm text-label-sm">Pause</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 min-w-[48px] min-h-[48px] transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined">wifi_tethering</span>
+<span class="font-label-sm text-label-sm">Channel</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 min-w-[48px] min-h-[48px] transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined">filter_list</span>
+<span class="font-label-sm text-label-sm">Filters</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 ring-2 ring-primary-container min-w-[48px] min-h-[48px] horizon-halo transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+<span class="font-label-sm text-label-sm">Save PCAP</span>
+</button>
+</nav>

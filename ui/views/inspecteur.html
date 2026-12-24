@@ -1,0 +1,215 @@
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest/95 backdrop-blur-md shadow-sm">
+<div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
+<!-- Left: Tactile Back Button & Title -->
+<div class="flex items-center gap-4 min-w-0">
+<button class="min-h-[48px] px-4 rounded-xl bg-surface-container-high text-on-surface flex items-center gap-2 transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-container" id="btn-back" type="button">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+<span class="font-label-lg text-label-lg">Retour</span>
+</button>
+<div class="flex items-center gap-3 min-w-0">
+<h1 class="font-headline-md text-headline-md text-on-surface truncate">
+            Trame #142 • <span class="text-secondary">DEAUTH</span> • CH 36
+          </h1>
+<span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container/25 text-secondary font-label-sm text-label-sm" id="frame-badge">
+            802.11 MGMT
+          </span>
+</div>
+</div>
+<!-- Right: Theme Toggle & System Status Icons -->
+<div class="flex items-center gap-3 shrink-0">
+<button aria-label="Basculer thème clair/sombre" data-action="theme" class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center transition-all duration-150 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary-container" id="btn-theme-toggle" type="button">
+<span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+</button>
+<div class="h-10 px-3.5 rounded-full bg-surface-container flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[20px]">wifi</span>
+<span class="font-data-md text-data-md text-on-surface hidden md:inline">14:32</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">battery_5_bar</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Full-Screen Inspector Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 pt-5 pb-28 flex flex-col gap-5">
+<!-- Segmented Control: Décodé / Hex (>= 52px height) -->
+<div class="w-full max-w-md mx-auto bg-surface-container-lowest p-1.5 rounded-2xl flex items-center gap-2">
+<button class="flex-1 min-h-[52px] rounded-xl bg-surface-container-high text-on-surface ring-2 ring-primary-container halo-cyan font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-150 active:scale-[0.98]" id="tab-decoded" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<span>Décodé</span>
+</button>
+<button class="flex-1 min-h-[52px] rounded-xl bg-transparent text-on-surface-variant font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all duration-150 active:scale-[0.98]" id="tab-hex" type="button">
+<span class="material-symbols-outlined text-[20px]">data_object</span>
+<span>Hex</span>
+</button>
+</div>
+<!-- View 1: Decoded Protocol Layers (4 Large Tactile Cards) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4" id="view-decoded">
+<!-- Card 1: Frame 142 -->
+<article class="layer-card group bg-surface-container-high rounded-xl p-5 flex flex-col gap-3 cursor-pointer transition-all duration-150 ring-2 ring-primary-container halo-cyan focus:outline-none" tabindex="0">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Couche 1 • Physique</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Frame 142</h2>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest font-data-md text-data-md text-on-surface">
+            128 bytes on wire
+          </span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 grid grid-cols-2 gap-3">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Capture Length</p>
+<p class="font-data-lg text-data-lg text-on-surface mt-0.5">128 bytes (1024 bits)</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Arrival Time</p>
+<p class="font-data-lg text-data-lg text-on-surface mt-0.5">14:32:08.419022</p>
+</div>
+</div>
+</article>
+<!-- Card 2: Radiotap Header -->
+<article class="layer-card group bg-surface-container-high rounded-xl p-5 flex flex-col gap-3 cursor-pointer transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" tabindex="0">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">sensors</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Couche 2 • Radio</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Radiotap Header</h2>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/20 font-data-md text-data-md text-tertiary">
+            -42 dBm
+          </span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 grid grid-cols-3 gap-3">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Signal</p>
+<p class="font-data-lg text-data-lg text-tertiary mt-0.5">-42 dBm</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Channel</p>
+<p class="font-data-lg text-data-lg text-on-surface mt-0.5">36</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Frequency</p>
+<p class="font-data-lg text-data-lg text-on-surface mt-0.5">5180 MHz</p>
+</div>
+</div>
+</article>
+<!-- Card 3: IEEE 802.11 Deauthentication -->
+<article class="layer-card group bg-surface-container-high rounded-xl p-5 flex flex-col gap-3 cursor-pointer transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" tabindex="0">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-secondary-container/25 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">wifi_off</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Couche 3 • Liaison</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">IEEE 802.11 Deauthentication</h2>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-container/25 font-data-md text-data-md text-secondary">
+            Type: Mgmt (0x0C)
+          </span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">BSSID / Source</p>
+<p class="font-data-lg text-data-lg text-primary mt-0.5">AC:DE:48:00:11:22</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hidden sm:inline">arrow_forward</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Destination</p>
+<p class="font-data-lg text-data-lg text-secondary mt-0.5">FF:FF:FF:FF:FF:FF</p>
+</div>
+</div>
+</article>
+<!-- Card 4: Fixed Parameters -->
+<article class="layer-card group bg-surface-container-high rounded-xl p-5 flex flex-col gap-3 cursor-pointer transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-container" tabindex="0">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">tune</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Couche 4 • Paramètres</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Fixed Parameters</h2>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest font-data-md text-data-md text-secondary">
+            0x0007
+          </span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col gap-1">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Reason code</p>
+<p class="font-data-lg text-data-lg text-on-surface">
+<span class="text-secondary">0x0007</span> — Class 3 frame received from nonassociated STA
+          </p>
+</div>
+</article>
+</section>
+<!-- View 2: Hex Dump Inspector (Hidden by default) -->
+<section class="hidden bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/30" id="view-hex">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Hex Dump — Trame #142 (128 bytes)</h2>
+</div>
+<span class="font-data-sm text-data-sm text-on-surface-variant">Offset | Hexadecimal | ASCII</span>
+</div>
+<div class="overflow-x-auto no-scrollbar">
+<pre class="font-data-md text-data-md leading-relaxed text-on-surface"><span class="text-on-surface-variant">0000</span>  <span class="text-primary">00 00 18 00 2e 48 00 00</span>  00 02 6c 09 a0 00 d6 00  <span class="text-on-surface-variant">.....H....l.....</span>
+<span class="text-on-surface-variant">0010</span>  00 00 00 00 c0 00 3a 01  <span class="text-secondary">ff ff ff ff ff ff</span> ac de  <span class="text-on-surface-variant">......:.........</span>
+<span class="text-on-surface-variant">0020</span>  48 00 11 22 ac de 48 00  11 22 00 00 <span class="text-secondary">07 00</span> 00 00  <span class="text-on-surface-variant">H.."..H.."......</span>
+<span class="text-on-surface-variant">0030</span>  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  <span class="text-on-surface-variant">................</span>
+<span class="text-on-surface-variant">0040</span>  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  <span class="text-on-surface-variant">................</span>
+<span class="text-on-surface-variant">0050</span>  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  <span class="text-on-surface-variant">................</span>
+<span class="text-on-surface-variant">0060</span>  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  <span class="text-on-surface-variant">................</span>
+<span class="text-on-surface-variant">0070</span>  00 00 00 00 00 00 00 00  00 00 00 00 4a 8f 3c 11  <span class="text-on-surface-variant">............J.&lt;.</span></pre>
+</div>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md ring-2 ring-primary-container halo-cyan opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span id="toast-msg">Action effectuée</span>
+</div>
+<!-- Bottom Horizon OS Action Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-40 bg-surface-container-lowest/95 backdrop-blur-md shadow-md">
+<div class="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-center gap-6 sm:gap-10">
+<!-- Précédent -->
+<button class="group flex flex-col items-center gap-1 focus:outline-none" id="btn-prev" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high group-focus:ring-2 group-focus:ring-primary-container text-on-surface flex items-center justify-center transition-all duration-150 group-active:scale-95">
+<span class="material-symbols-outlined">chevron_left</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Précédent</span>
+</button>
+<!-- Suivant -->
+<button class="group flex flex-col items-center gap-1 focus:outline-none" id="btn-next" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high group-focus:ring-2 group-focus:ring-primary-container text-on-surface flex items-center justify-center transition-all duration-150 group-active:scale-95">
+<span class="material-symbols-outlined">chevron_right</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Suivant</span>
+</button>
+<!-- Copier Hex -->
+<button class="group flex flex-col items-center gap-1 focus:outline-none" id="btn-copy-hex" type="button">
+<span class="w-12 h-12 rounded-full bg-surface-container-high group-focus:ring-2 group-focus:ring-primary-container text-primary flex items-center justify-center transition-all duration-150 group-active:scale-95">
+<span class="material-symbols-outlined">content_copy</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Copier Hex</span>
+</button>
+<!-- Exporter PCAP -->
+<button class="group flex flex-col items-center gap-1 focus:outline-none" id="btn-export-pcap" type="button">
+<span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container ring-2 ring-primary-container halo-cyan flex items-center justify-center transition-all duration-150 group-active:scale-95">
+<span class="material-symbols-outlined">save</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Exporter PCAP</span>
+</button>
+</div>
+</nav>

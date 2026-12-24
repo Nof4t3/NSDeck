@@ -1,0 +1,127 @@
+<!-- TopAppBar -->
+<header class="w-full bg-surface-container-lowest shadow-sm sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Brand & Hardware Status -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-2xl">radar</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">NSDeck Wireshark Lite</span>
+</div>
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-data-md text-data-md text-on-surface-variant">wlan0mon actif • CH 6 • SD 14.2 Go libres</span>
+</div>
+</div>
+<!-- System Icons -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl text-primary">wifi</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">schedule</span>
+<span class="font-data-md text-data-md text-on-surface">14:32</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl text-tertiary">battery_5_bar</span>
+<span class="font-data-md text-data-md text-on-surface">84%</span>
+</div>
+<button aria-label="Paramètres" class="w-12 h-12 rounded-full flex items-center justify-center bg-surface-container text-on-surface-variant transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Hub Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 pb-24 flex flex-col justify-center">
+<!-- Section Header -->
+<div class="flex items-center justify-between mb-6">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Menu Principal</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Sélectionnez un module d'analyse ou d'audit sans-fil</p>
+</div>
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant">D-PAD / TACTILE</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-data-sm text-data-sm text-primary">1280×720</span>
+</div>
+</div>
+<!-- 3 Large Horizon OS Touch Tiles -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Tile 1: Analyse Passive (Focused by default) -->
+<article class="hub-tile horizon-halo bg-surface-container-high rounded-xl p-6 flex flex-col justify-between min-h-[300px] cursor-pointer transition-all duration-200" data-tile="1" tabindex="0">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-16 h-16 rounded-xl bg-primary-container/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary">radar</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">802.11 &amp; BLE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Analyse Passive</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Wireshark Lite • Capture Live 802.11 &amp; BLE</p>
+</div>
+<div class="mt-8">
+<button class="w-full min-h-[48px] px-4 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">play_arrow</span>
+<span>Lancer Capture</span>
+</button>
+</div>
+</article>
+<!-- Tile 2: Audit Ciblé -->
+<article class="hub-tile bg-surface-container-high rounded-xl p-6 flex flex-col justify-between min-h-[300px] cursor-pointer transition-all duration-200" data-tile="2" tabindex="0">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface">my_location</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm">AUDIT</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Audit Ciblé</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Scanner Wi-Fi/BTLE → Console d'Attaque</p>
+</div>
+<div class="mt-8">
+<button class="w-full min-h-[48px] px-4 rounded-lg bg-surface-container-highest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">wifi_find</span>
+<span>Ouvrir Scanner</span>
+</button>
+</div>
+</article>
+<!-- Tile 3: Relecture & Réglages -->
+<article class="hub-tile bg-surface-container-high rounded-xl p-6 flex flex-col justify-between min-h-[300px] cursor-pointer transition-all duration-200" data-tile="3" tabindex="0">
+<div>
+<div class="flex items-center justify-between mb-6">
+<div class="w-16 h-16 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface">sd_storage</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-data-sm text-data-sm">4 PCAP</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Relecture &amp; Réglages</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">4 fichiers PCAP • Paramètres Switch</p>
+</div>
+<div class="mt-8">
+<button class="w-full min-h-[48px] px-4 rounded-lg bg-surface-container-highest text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 transition-transform active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">folder_open</span>
+<span>Gérer &amp; Configurer</span>
+</button>
+</div>
+</article>
+</div>
+</main>
+<!-- Horizon OS Quick-Shortcuts Bottom Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-md">
+<div class="flex justify-center items-center gap-4 px-6 py-2.5 max-w-7xl mx-auto">
+<!-- REC rapide -->
+<button class="min-h-[48px] px-5 rounded-full bg-secondary-container/20 text-secondary flex items-center gap-2.5 font-label-lg text-label-lg transition-all duration-150 active:scale-95" id="btn-rec" type="button">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+<span>REC rapide</span>
+</button>
+<!-- Thème Clair/Sombre -->
+<button class="min-h-[48px] px-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center gap-2.5 font-label-lg text-label-lg transition-all duration-150 active:scale-95" id="btn-theme" type="button">
+<span class="material-symbols-outlined text-xl">contrast</span>
+<span>Thème Clair/Sombre</span>
+</button>
+<!-- Mode Moniteur -->
+<button class="min-h-[48px] px-5 rounded-full bg-primary-container text-on-primary flex items-center gap-2.5 font-label-lg text-label-lg transition-all duration-150 active:scale-95" id="btn-monitor" type="button">
+<span class="material-symbols-outlined text-xl">wifi_tethering</span>
+<span>Mode Moniteur</span>
+</button>
+</div>
+</nav>

@@ -1,0 +1,158 @@
+/* NSDeck — palette Horizon OS commutable (genere). Clair par defaut, .dark = sombre. */
+:root {
+    --c-background: 249 249 249;
+    --c-error: 186 26 26;
+    --c-error-container: 255 218 214;
+    --c-inverse-on-surface: 241 241 241;
+    --c-inverse-primary: 59 216 248;
+    --c-inverse-surface: 47 49 49;
+    --c-on-background: 26 28 28;
+    --c-on-error: 255 255 255;
+    --c-on-error-container: 147 0 10;
+    --c-on-primary: 255 255 255;
+    --c-on-primary-container: 0 76 89;
+    --c-on-primary-fixed: 0 31 38;
+    --c-on-primary-fixed-variant: 0 78 92;
+    --c-on-secondary: 255 255 255;
+    --c-on-secondary-container: 255 251 255;
+    --c-on-secondary-fixed: 65 0 1;
+    --c-on-secondary-fixed-variant: 147 0 7;
+    --c-on-surface: 26 28 28;
+    --c-on-surface-variant: 60 73 77;
+    --c-on-tertiary: 255 255 255;
+    --c-on-tertiary-container: 0 80 31;
+    --c-on-tertiary-fixed: 0 33 9;
+    --c-on-tertiary-fixed-variant: 0 83 32;
+    --c-outline: 108 121 125;
+    --c-outline-variant: 187 201 205;
+    --c-primary: 0 104 122;
+    --c-primary-container: 0 195 227;
+    --c-primary-fixed: 171 237 255;
+    --c-primary-fixed-dim: 59 216 248;
+    --c-secondary: 188 0 12;
+    --c-secondary-container: 233 6 20;
+    --c-secondary-fixed: 255 218 213;
+    --c-secondary-fixed-dim: 255 180 170;
+    --c-surface: 249 249 249;
+    --c-surface-bright: 249 249 249;
+    --c-surface-container: 238 238 238;
+    --c-surface-container-high: 232 232 232;
+    --c-surface-container-highest: 226 226 226;
+    --c-surface-container-low: 244 243 243;
+    --c-surface-container-lowest: 255 255 255;
+    --c-surface-dim: 218 218 218;
+    --c-surface-tint: 0 104 122;
+    --c-surface-variant: 226 226 226;
+    --c-tertiary: 0 110 45;
+    --c-tertiary-container: 76 202 107;
+    --c-tertiary-fixed: 127 252 151;
+    --c-tertiary-fixed-dim: 98 223 125;
+}
+html.dark {
+    --c-background: 19 19 19;
+    --c-error: 255 180 171;
+    --c-error-container: 147 0 10;
+    --c-inverse-on-surface: 48 48 48;
+    --c-inverse-primary: 0 104 122;
+    --c-inverse-surface: 228 226 225;
+    --c-on-background: 228 226 225;
+    --c-on-error: 105 0 5;
+    --c-on-error-container: 255 218 214;
+    --c-on-primary: 0 54 64;
+    --c-on-primary-container: 0 76 89;
+    --c-on-primary-fixed: 0 31 38;
+    --c-on-primary-fixed-variant: 0 78 92;
+    --c-on-secondary: 104 2 0;
+    --c-on-secondary-container: 255 210 203;
+    --c-on-secondary-fixed: 65 1 0;
+    --c-on-secondary-fixed-variant: 147 3 0;
+    --c-on-surface: 228 226 225;
+    --c-on-surface-variant: 187 201 205;
+    --c-on-tertiary: 0 57 21;
+    --c-on-tertiary-container: 0 80 32;
+    --c-on-tertiary-fixed: 0 33 9;
+    --c-on-tertiary-fixed-variant: 0 83 33;
+    --c-outline: 134 147 151;
+    --c-outline-variant: 60 73 77;
+    --c-primary: 76 223 255;
+    --c-primary-container: 0 195 227;
+    --c-primary-fixed: 171 237 255;
+    --c-primary-fixed-dim: 59 216 248;
+    --c-secondary: 255 180 168;
+    --c-secondary-container: 196 5 0;
+    --c-secondary-fixed: 255 218 212;
+    --c-secondary-fixed-dim: 255 180 168;
+    --c-surface: 19 19 19;
+    --c-surface-bright: 57 57 57;
+    --c-surface-container: 31 32 32;
+    --c-surface-container-high: 42 42 42;
+    --c-surface-container-highest: 53 53 53;
+    --c-surface-container-low: 27 28 28;
+    --c-surface-container-lowest: 14 14 14;
+    --c-surface-dim: 19 19 19;
+    --c-surface-tint: 59 216 248;
+    --c-surface-variant: 53 53 53;
+    --c-tertiary: 83 233 125;
+    --c-tertiary-container: 46 204 100;
+    --c-tertiary-fixed: 107 255 143;
+    --c-tertiary-fixed-dim: 74 225 118;
+}
+
+/* Styles partages extraits des maquettes */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.horizon-halo {
+  outline: 2px solid rgb(var(--c-primary-container));
+  box-shadow: 0 0 16px rgba(0, 255, 200, 0.32);
+}
+.halo-cyan,
+.cyan-halo { box-shadow: 0 0 12px rgba(0, 255, 200, 0.35); }
+.halo-red  { box-shadow: 0 0 14px rgba(196, 5, 0, 0.45); }
+
+/* Cockpit capteurs : barres d'axe centrees sur zero */
+.axis-row { display: flex; align-items: center; gap: 0.75rem; }
+.axis-name {
+  width: 1.25rem; text-align: center; font-weight: 700;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: rgb(var(--c-on-surface-variant));
+}
+.axis-track {
+  position: relative; flex: 1 1 auto; height: 0.5rem; border-radius: 9999px;
+  background: rgb(var(--c-surface-container-highest));
+}
+.axis-zero {
+  position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px;
+  background: rgb(var(--c-outline-variant));
+}
+.axis-thumb {
+  position: absolute; top: 50%; left: 50%; width: 0.85rem; height: 0.85rem;
+  border-radius: 9999px; background: rgb(var(--c-primary));
+  transform: translate(-50%, -50%); transition: left 80ms linear;
+}
+.axis-val {
+  width: 5rem; text-align: right; font-variant-numeric: tabular-nums;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  color: rgb(var(--c-on-surface));
+}
+
+/* ------------------------------------------------------------------ */
+/* Boutons ronds tactiles agrandis (gros doigts).                      */
+/* La maquette dimensionne les boutons circulaires en w-11/w-12        */
+/* (44-48px). On force une cible >= 60px. Ne touche pas aux pastilles  */
+/* (pilules rounded-full sans w-fixe) ni aux points d'état (w-2/w-3).  */
+/* ------------------------------------------------------------------ */
+.rounded-full.w-11,
+.rounded-full.w-12 {
+  width: 3.75rem !important;
+  height: 3.75rem !important;
+}
+.rounded-full.w-11 .material-symbols-outlined,
+.rounded-full.w-12 .material-symbols-outlined {
+  font-size: 1.75rem;
+}
+/* Bouton Retour global (sur <body>, hors zoom #view) : un peu plus grand. */
+#ns-back {
+  width: 4rem !important;
+  height: 4rem !important;
+}

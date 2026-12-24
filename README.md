@@ -34,23 +34,39 @@ board's own screen, and it ships with the project's **proven Wi‑Fi tooling** f
 injection**, via a community nexmon port.
 
 ### Status
-- **App shell**: a clean, minimal Tauri 2 skeleton — the base being rebuilt from
-  scratch; grow it with your own `#[tauri::command]` handlers.
-- **Wi‑Fi tooling**: **capture *and* injection proven on real hardware.** Monitor
-  mode decodes real 802.11 frames; injection radiation was **confirmed by an
-  external sniffer** (injected probe requests captured by another device at 1 Mb/s,
-  valid FCS). See [`docs/mode-moniteur-nexmon.md`](docs/mode-moniteur-nexmon.md) and
+A working app, not a skeleton — all of it exercised on the real board.
+- **Wi‑Fi**: live scan; monitor mode + **capture *and* raw 802.11 injection**,
+  proven on real hardware (injection radiation **confirmed by an external
+  sniffer**); PMF/802.11w awareness; WPA 4‑way handshake detection; passive
+  PMKID/EAPOL capture with **crack‑handoff export** to hashcat `-m 22000`;
+  passive probe‑request harvesting (devices + their preferred‑network list);
+  passive WPS detection (`wash`); an MVP **rogue AP** (open/WPA2, alternate
+  mode — exclusive with monitor mode, no captive portal or Evil‑Twin yet).
+- **Bluetooth/BLE**: scan, HCI capture, GATT explorer (connect, enumerate,
+  read/write/subscribe), BLE advertising spoof, raw LMP injection. BD_ADDR
+  spoofing is implemented but **measured inoperative** on this BCM4356A3 (the
+  address appears OTP/NVRAM‑locked) — documented, not removed.
+- **Sensors**: the board's own IMU (calibration, orientation), Joy‑Con rumble.
+- See [`docs/mode-moniteur-nexmon.md`](docs/mode-moniteur-nexmon.md),
+  [`docs/manuel-nsdeck.html`](docs/manuel-nsdeck.html) (user manual, FR) and
   [`tools/nexmon-monitor/`](tools/nexmon-monitor/).
 
 ### Layout
-- `ui/` — static frontend (`index.html`), no bundler.
-- `src-tauri/` — the Rust crate: `src/main.rs` registers commands,
-  `tauri.conf.json` points `frontendDist` at `../ui`.
+- `ui/` — static frontend (Horizon‑style UI), no bundler.
+- `src-tauri/` — the Rust crate: `src/main.rs` registers commands; each
+  feature lives in its own module (`wifi.rs`, `capture.rs`, `handshake.rs`,
+  `crackexport.rs`, `probes.rs`, `wps.rs`, `rogue_ap.rs`, `bt.rs`, `gatt.rs`,
+  `btdecode.rs`, `inject.rs`, …).
+- `deploy/sudoers` — the exact `NOPASSWD` rules the app needs (no broader
+  root access than that); install to `/etc/sudoers.d/`.
 - `tools/nexmon-monitor/` — a **git submodule** → the
   [NS‑Nexmon](https://github.com/Nof4t3/NS-Nexmon) project: the Wi‑Fi
   monitor/injection tooling and the nexmon **patch sources** for firmware
   `7.35.252.108` (see its `patch/PORT-NOTES.md`). Clone with `--recursive`.
-- `docs/` — the monitor‑mode write‑up.
+- Bluetooth/BLE monitoring + injection (`nsdeck-btmon`, `bt.rs`'s companion
+  binary) lives in a separate project, not yet public; the Rust/UI code here
+  is complete, but that helper binary isn't bundled.
+- `docs/` — the monitor‑mode write‑up and the (French) user manual.
 
 ### Build & run (on the board)
 ```sh
@@ -82,24 +98,41 @@ WLAN‑Werkzeug** des Projekts für den **internen** Broadcom/Cypress‑**BCM435
 mit: **Monitor‑Modus und rohe 802.11‑Frame‑Injection** über einen Community‑nexmon‑Port.
 
 ### Status
-- **App‑Gerüst**: ein sauberes, minimales Tauri‑2‑Skelett — die von Grund auf neu
-  aufgebaute Basis; erweitere es mit eigenen `#[tauri::command]`‑Handlern.
-- **WLAN‑Werkzeug**: **Mitschnitt *und* Injection auf echter Hardware nachgewiesen.**
-  Der Monitor‑Modus dekodiert echte 802.11‑Frames; die Abstrahlung der Injection
-  wurde **durch einen externen Sniffer bestätigt** (injizierte Probe‑Requests von
-  einem anderen Gerät mit 1 Mb/s empfangen, FCS gültig). Siehe
-  [`docs/mode-moniteur-nexmon.md`](docs/mode-moniteur-nexmon.md) und
-  [`tools/nexmon-monitor/`](tools/nexmon-monitor/).
+Eine funktionierende App, kein Skelett mehr — alles davon auf dem echten Board erprobt.
+- **WLAN**: Live‑Scan; Monitor‑Modus + **Mitschnitt *und* rohe 802.11‑Injection**,
+  auf echter Hardware nachgewiesen (Abstrahlung der Injection **durch einen
+  externen Sniffer bestätigt**); PMF/802.11w‑Erkennung; Erkennung des
+  WPA‑4‑Way‑Handshakes; passiver PMKID/EAPOL‑Mitschnitt mit **Crack‑Handoff‑
+  Export** nach hashcat `-m 22000`; passives Sammeln von Probe‑Requests
+  (Geräte + ihre bevorzugten Netzwerke); passive WPS‑Erkennung (`wash`); ein
+  MVP‑**Rogue‑AP** (offen/WPA2, alternierender Modus — exklusiv zum
+  Monitor‑Modus, noch ohne Captive Portal oder Evil‑Twin).
+- **Bluetooth/BLE**: Scan, HCI‑Mitschnitt, GATT‑Explorer (verbinden,
+  aufzählen, lesen/schreiben/abonnieren), BLE‑Advertising‑Spoof, rohe
+  LMP‑Injection. BD_ADDR‑Spoofing ist implementiert, aber auf diesem
+  BCM4356A3 **nachweislich wirkungslos** (Adresse vermutlich OTP/NVRAM‑fest)
+  — dokumentiert, nicht entfernt.
+- **Sensoren**: die IMU des Boards (Kalibrierung, Orientierung), Joy‑Con‑Rumble.
+- Siehe [`docs/mode-moniteur-nexmon.md`](docs/mode-moniteur-nexmon.md),
+  [`docs/manuel-nsdeck.html`](docs/manuel-nsdeck.html) (Benutzerhandbuch, FR)
+  und [`tools/nexmon-monitor/`](tools/nexmon-monitor/).
 
 ### Aufbau
-- `ui/` — statisches Frontend (`index.html`), kein Bundler.
-- `src-tauri/` — die Rust‑Crate: `src/main.rs` registriert Befehle,
-  `tauri.conf.json` verweist `frontendDist` auf `../ui`.
+- `ui/` — statisches Frontend (Horizon‑Stil), kein Bundler.
+- `src-tauri/` — die Rust‑Crate: `src/main.rs` registriert Befehle; jedes
+  Feature lebt in seinem eigenen Modul (`wifi.rs`, `capture.rs`,
+  `handshake.rs`, `crackexport.rs`, `probes.rs`, `wps.rs`, `rogue_ap.rs`,
+  `bt.rs`, `gatt.rs`, `btdecode.rs`, `inject.rs`, …).
+- `deploy/sudoers` — genau die `NOPASSWD`‑Regeln, die die App braucht (kein
+  weiterer Root‑Zugriff); installieren unter `/etc/sudoers.d/`.
 - `tools/nexmon-monitor/` — ein **git‑Submodul** → das
   [NS‑Nexmon](https://github.com/Nof4t3/NS-Nexmon)‑Projekt: das WLAN‑Werkzeug und
   die nexmon‑**Patch‑Quellen** für Firmware `7.35.252.108` (siehe dessen
   `patch/PORT-NOTES.md`). Mit `--recursive` klonen.
-- `docs/` — die Monitor‑Modus‑Dokumentation.
+- Bluetooth/BLE‑Monitoring + ‑Injection (`nsdeck-btmon`, das Begleitbinary
+  von `bt.rs`) lebt in einem separaten, noch nicht öffentlichen Projekt; der
+  Rust/UI‑Code hier ist vollständig, dieses Hilfsbinary liegt aber nicht bei.
+- `docs/` — die Monitor‑Modus‑Dokumentation und das (französische) Handbuch.
 
 ### Bauen & starten (auf dem Board)
 ```sh
@@ -131,24 +164,43 @@ projet pour la puce Broadcom/Cypress **BCM4356** **interne** : **mode moniteur e
 injection de trames 802.11 brutes**, via un port nexmon communautaire.
 
 ### État
-- **Coquille applicative** : un squelette Tauri 2 propre et minimal — la base
-  reconstruite à neuf ; à étoffer avec tes propres handlers `#[tauri::command]`.
-- **Outillage Wi‑Fi** : **capture *et* injection prouvées sur matériel réel.** Le
-  mode moniteur décode de vraies trames 802.11 ; la radiation de l'injection a été
-  **confirmée par un sniffer externe** (probe‑requests injectées reçues par un autre
-  appareil à 1 Mb/s, FCS valide). Voir
-  [`docs/mode-moniteur-nexmon.md`](docs/mode-moniteur-nexmon.md) et
-  [`tools/nexmon-monitor/`](tools/nexmon-monitor/).
+Une application qui fonctionne, plus un squelette — tout ce qui suit a été exercé
+sur la vraie carte.
+- **Wi‑Fi** : scan live ; mode moniteur + **capture *et* injection 802.11 brute**,
+  prouvées sur matériel réel (radiation de l'injection **confirmée par un
+  sniffer externe**) ; conscience PMF/802.11w ; détection du handshake WPA
+  4‑way ; capture passive PMKID/EAPOL avec **export crack‑handoff** vers
+  hashcat `-m 22000` ; récolte passive de probe‑requests (appareils + leur
+  liste de réseaux préférés) ; détection WPS passive (`wash`) ; un **Rogue
+  AP** en MVP (ouvert/WPA2, mode alterné — exclusif du mode moniteur, pas
+  encore de portail captif ni d'Evil‑Twin).
+- **Bluetooth/BLE** : scan, capture HCI, explorateur GATT (connexion,
+  énumération, lecture/écriture/abonnement), spoof d'advertising BLE,
+  injection LMP brute. Le spoof BD_ADDR est implémenté mais **mesuré
+  inopérant** sur ce BCM4356A3 (adresse probablement figée OTP/NVRAM) —
+  documenté, pas retiré.
+- **Capteurs** : l'IMU de la carte (calibration, orientation), retour de
+  force Joy‑Con.
+- Voir [`docs/mode-moniteur-nexmon.md`](docs/mode-moniteur-nexmon.md),
+  [`docs/manuel-nsdeck.html`](docs/manuel-nsdeck.html) (manuel utilisateur)
+  et [`tools/nexmon-monitor/`](tools/nexmon-monitor/).
 
 ### Organisation
-- `ui/` — frontend statique (`index.html`), sans bundler.
-- `src-tauri/` — la crate Rust : `src/main.rs` enregistre les commandes,
-  `tauri.conf.json` pointe `frontendDist` sur `../ui`.
+- `ui/` — frontend statique (UI style Horizon), sans bundler.
+- `src-tauri/` — la crate Rust : `src/main.rs` enregistre les commandes ;
+  chaque fonctionnalité vit dans son propre module (`wifi.rs`, `capture.rs`,
+  `handshake.rs`, `crackexport.rs`, `probes.rs`, `wps.rs`, `rogue_ap.rs`,
+  `bt.rs`, `gatt.rs`, `btdecode.rs`, `inject.rs`, …).
+- `deploy/sudoers` — exactement les règles `NOPASSWD` dont l'app a besoin
+  (aucun accès root plus large) ; à installer dans `/etc/sudoers.d/`.
 - `tools/nexmon-monitor/` — un **sous‑module git** → le projet
   [NS‑Nexmon](https://github.com/Nof4t3/NS-Nexmon) : l'outillage Wi‑Fi et les
   **sources du patch** nexmon pour le firmware `7.35.252.108` (voir son
   `patch/PORT-NOTES.md`). Cloner avec `--recursive`.
-- `docs/` — la documentation du mode moniteur.
+- Le monitoring + l'injection Bluetooth/BLE (`nsdeck-btmon`, le binaire
+  compagnon de `bt.rs`) vivent dans un projet séparé, pas encore public ; le
+  code Rust/UI ici est complet, mais ce binaire d'appoint n'est pas fourni.
+- `docs/` — la documentation du mode moniteur et le manuel utilisateur.
 
 ### Build & lancement (sur la carte)
 ```sh

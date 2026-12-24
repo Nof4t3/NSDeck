@@ -1,0 +1,246 @@
+<header class="sticky top-0 z-40 w-full bg-surface-container-lowest shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-2 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">NSDeck Wireshark Lite</span>
+<span class="font-label-sm text-label-sm text-primary">NSDeck • Scanner Cibles</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="h-12 px-4 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-2 ring-2 ring-primary horizon-halo active:scale-95 transition-all duration-150" id="scan-toggle-btn" type="button">
+<span class="material-symbols-outlined animate-spin" data-icon="radar" style="animation-duration: 3s;">radar</span>
+<span>Scan Actif</span>
+</button>
+<div class="hidden sm:flex items-center gap-1 ml-2 bg-surface-container px-3 py-1.5 rounded-full">
+<button aria-label="Wi-Fi" class="p-2 rounded-full text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="wifi">wifi</span>
+</button>
+<button aria-label="Horloge" class="p-2 rounded-full text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="schedule">schedule</span>
+</button>
+<button aria-label="Batterie" class="p-2 rounded-full text-tertiary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="battery_5_bar">battery_5_bar</span>
+</button>
+<button aria-label="Paramètres" class="p-2 rounded-full text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 pt-5 flex flex-col gap-5">
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div aria-label="Catégories de cibles" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" role="tablist">
+<button class="tab-btn min-h-[48px] px-5 rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center gap-2.5 ring-2 ring-primary-container horizon-halo active:scale-95 transition-all" data-tab="wifi" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="wifi">wifi</span>
+<span>Wi-Fi (APs)</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-sm text-data-sm">4</span>
+</button>
+<button class="tab-btn min-h-[48px] px-5 rounded-xl bg-surface-container text-on-surface-variant font-label-lg text-label-lg flex items-center gap-2.5 active:scale-95 transition-all" data-tab="clients" type="button">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+<span>Clients</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-data-sm text-data-sm">2</span>
+</button>
+<button class="tab-btn min-h-[48px] px-5 rounded-xl bg-surface-container text-on-surface-variant font-label-lg text-label-lg flex items-center gap-2.5 active:scale-95 transition-all" data-tab="bt" type="button">
+<span class="material-symbols-outlined" data-icon="bluetooth">bluetooth</span>
+<span>BT / BTLE</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-data-sm text-data-sm">2</span>
+</button>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low px-4 py-2.5 rounded-xl">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-data-md text-data-md text-on-surface">CH: <strong class="text-primary">Auto (1-165)</strong></span>
+</div>
+<span class="text-outline-variant">|</span>
+<span class="font-data-md text-data-md text-on-surface-variant">Cibles: <strong class="text-on-surface" id="target-count">8</strong></span>
+</div>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4" id="targets-grid">
+<article class="target-card min-h-[84px] bg-surface-container-high rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-150" data-category="wifi" data-rssi="-42">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0 text-tertiary">
+<span class="material-symbols-outlined" data-icon="router">router</span>
+</div>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">CORP_WIFI_5G</h2>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-data-sm text-data-sm">CH 36</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-sm text-data-sm">WPA2/WPA3</span>
+</div>
+<span class="font-data-md text-data-md text-on-surface-variant truncate">BSSID: A4:2B:8C:19:4F:02</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex flex-col items-end gap-1">
+<span class="font-data-lg text-data-lg text-tertiary">-42 dBm</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<button class="target-btn min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md ring-1 ring-primary-container/50 horizon-halo active:scale-95 transition-all" type="button">
+            Cibler
+          </button>
+</div>
+</article>
+<article class="target-card min-h-[84px] bg-surface-container-high rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-150" data-category="wifi" data-rssi="-68">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0 text-secondary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="wifi">wifi</span>
+</div>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">BOX-LAB-01</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-data-sm text-data-sm">CH 06</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-sm text-data-sm">WPA2</span>
+</div>
+<span class="font-data-md text-data-md text-on-surface-variant truncate">BSSID: 02:00:5E:7F:00:01</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex flex-col items-end gap-1">
+<span class="font-data-lg text-data-lg text-secondary-fixed-dim">-68 dBm</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 58%"></div>
+</div>
+</div>
+<button class="target-btn min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md ring-1 ring-primary-container/50 horizon-halo active:scale-95 transition-all" type="button">
+            Cibler
+          </button>
+</div>
+</article>
+<article class="target-card min-h-[84px] bg-surface-container-high rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-150" data-category="bt" data-rssi="-54">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined" data-icon="headphones">headphones</span>
+</div>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">AirPods Pro</h2>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-sm text-data-sm">BLE</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-data-sm text-data-sm">Apple</span>
+</div>
+<span class="font-data-md text-data-md text-on-surface-variant truncate">MAC: 7C:2A:31:8E:D1:44</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex flex-col items-end gap-1">
+<span class="font-data-lg text-data-lg text-tertiary">-54 dBm</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 76%"></div>
+</div>
+</div>
+<button class="target-btn min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md ring-1 ring-primary-container/50 horizon-halo active:scale-95 transition-all" type="button">
+            Cibler
+          </button>
+</div>
+</article>
+<article class="target-card min-h-[84px] bg-surface-container-high rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-150" data-category="bt" data-rssi="-84">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0 text-error">
+<span class="material-symbols-outlined" data-icon="developer_board">developer_board</span>
+</div>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Flipper_Zero</h2>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-sm text-data-sm">BLE</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container/40 text-error font-data-sm text-data-sm">Open</span>
+</div>
+<span class="font-data-md text-data-md text-on-surface-variant truncate">MAC: 80:E1:26:09:FA:1C</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex flex-col items-end gap-1">
+<span class="font-data-lg text-data-lg text-error">-84 dBm</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 24%"></div>
+</div>
+</div>
+<button class="target-btn min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md ring-1 ring-primary-container/50 horizon-halo active:scale-95 transition-all" type="button">
+            Cibler
+          </button>
+</div>
+</article>
+<article class="target-card min-h-[84px] bg-surface-container-high rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-150" data-category="wifi" data-rssi="-62">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0 text-secondary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="wifi">wifi</span>
+</div>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Guest_Hotspot_Free</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-data-sm text-data-sm">CH 11</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container/40 text-error font-data-sm text-data-sm">Open</span>
+</div>
+<span class="font-data-md text-data-md text-on-surface-variant truncate">BSSID: D8:47:32:E5:10:88</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex flex-col items-end gap-1">
+<span class="font-data-lg text-data-lg text-secondary-fixed-dim">-62 dBm</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<button class="target-btn min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md ring-1 ring-primary-container/50 horizon-halo active:scale-95 transition-all" type="button">
+            Cibler
+          </button>
+</div>
+</article>
+<article class="target-card min-h-[84px] bg-surface-container-high rounded-xl p-4 flex items-center justify-between gap-4 transition-all duration-150" data-category="clients" data-rssi="-49">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center shrink-0 text-tertiary">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+</div>
+<div class="flex flex-col min-w-0 gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">iPhone-15-Pro</h2>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-data-sm text-data-sm">CH 36</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-data-sm text-data-sm">Assoc: CORP_WIFI</span>
+</div>
+<span class="font-data-md text-data-md text-on-surface-variant truncate">MAC: 4E:91:C2:7B:33:A9</span>
+</div>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<div class="flex flex-col items-end gap-1">
+<span class="font-data-lg text-data-lg text-tertiary">-49 dBm</span>
+<div class="w-16 h-1.5 rounded-full bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<button class="target-btn min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md ring-1 ring-primary-container/50 horizon-halo active:scale-95 transition-all" type="button">
+            Cibler
+          </button>
+</div>
+</article>
+</section>
+</main>
+<nav aria-label="Actions Horizon OS" class="fixed bottom-0 left-0 w-full z-50 flex justify-center items-center gap-4 px-6 py-2 bg-surface-container-lowest shadow-md overflow-x-auto no-scrollbar">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 ring-2 ring-primary-container horizon-halo active:scale-95 transition-all duration-150 min-w-[56px]" type="button">
+<span class="material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
+<span class="font-label-sm text-label-sm mt-0.5">REC</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[56px]" type="button">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+<span class="font-label-sm text-label-sm mt-0.5">Stop</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[56px]" type="button">
+<span class="material-symbols-outlined" data-icon="pause">pause</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pause</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[56px]" id="sort-rssi-btn" type="button">
+<span class="material-symbols-outlined" data-icon="wifi_tethering">wifi_tethering</span>
+<span class="font-label-sm text-label-sm mt-0.5">Channel</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[56px]" type="button">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span class="font-label-sm text-label-sm mt-0.5">Filters</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[56px]" type="button">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+<span class="font-label-sm text-label-sm mt-0.5">Save PCAP</span>
+</button>
+</nav>

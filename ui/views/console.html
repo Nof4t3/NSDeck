@@ -1,0 +1,216 @@
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 z-40 w-full shadow-sm bg-surface-container-lowest">
+<div class="flex justify-between items-center w-full px-6 py-2 max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="radar">radar</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-extrabold tracking-tight text-on-surface">NSDeck Wireshark Lite</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">NSDeck • Console Audit</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Wi-Fi" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full text-on-surface-variant active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="wifi">wifi</span>
+</button>
+<button aria-label="Horloge" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full text-on-surface-variant active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</button>
+<button aria-label="Batterie" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full text-tertiary active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="battery_5_bar">battery_5_bar</span>
+</button>
+<button aria-label="Paramètres" class="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full text-on-surface-variant active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-4 flex flex-col gap-4">
+<!-- Bannière Cible Active -->
+<section class="bg-surface-container rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-secondary-container animate-pulse"></span>
+<span class="font-data-lg text-data-lg text-on-surface">
+          Cible : <strong class="text-primary">CORP_WIFI_5G</strong> • CH 36 • <span class="text-on-surface-variant">AC:DE:48:00:11:22</span>
+</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-data-sm text-data-sm">5 GHz • 802.11ac</span>
+<span class="px-3 py-1 rounded-full bg-primary-container/15 text-primary font-data-sm text-data-sm">RSSI -48 dBm</span>
+</div>
+</section>
+<!-- Bandeau PMF (802.11w) : masqué par défaut, affiché par app.js si la cible le signale -->
+<section id="pmf-warning" class="hidden bg-error-container/20 ring-1 ring-error text-on-surface rounded-xl px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-error">lock</span>
+<span class="font-data-md text-data-md" id="pmf-warning-text"></span>
+</section>
+<!-- Grille Horizon OS + Panneau de suivi -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+<!-- Grille de grandes tuiles tactiles Horizon OS (≥64px) -->
+<section aria-label="Modules d'audit" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Tuile 1 : Deauth Flood (Actif, bordure cyan/rouge) -->
+<button class="module-tile min-h-[112px] p-4 rounded-xl bg-surface-container-high text-left flex flex-col justify-between gap-3 ring-2 ring-secondary-container horizon-halo-red active:scale-95 transition-all duration-150" data-active="true" onclick="toggleModule(this, 'deauth')" type="button">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="wifi_off">wifi_off</span>
+</div>
+<span class="status-badge px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">ACTIF</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Deauth Flood</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">Injection 802.11 ciblée</p>
+</div>
+</button>
+<!-- Tuile 2 : Capture Handshake (PMKID/EAPOL) (Actif, badge 4/4 EAPOL) -->
+<button class="module-tile min-h-[112px] p-4 rounded-xl bg-surface-container-high text-left flex flex-col justify-between gap-3 ring-2 ring-primary-container horizon-halo-cyan active:scale-95 transition-all duration-150" data-active="true" onclick="toggleModule(this, 'handshake')" type="button">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="key">key</span>
+</div>
+<span class="status-badge px-2.5 py-1 rounded-full bg-tertiary-container/20 text-tertiary font-data-sm text-data-sm font-semibold">4/4 EAPOL</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Capture Handshake</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">PMKID / EAPOL</p>
+</div>
+</button>
+<!-- Tuile 3 : Beacon Flood -->
+<button class="module-tile min-h-[112px] p-4 rounded-xl bg-surface-container-high text-left flex flex-col justify-between gap-3 active:scale-95 transition-all duration-150" data-active="false" onclick="toggleModule(this, 'beacon')" type="button">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="cell_tower">cell_tower</span>
+</div>
+<span class="status-badge px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PRÊT</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Beacon Flood</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">SSID aléatoires</p>
+</div>
+</button>
+<!-- Tuile 4 : Probe Sniff -->
+<button class="module-tile min-h-[112px] p-4 rounded-xl bg-surface-container-high text-left flex flex-col justify-between gap-3 active:scale-95 transition-all duration-150" data-active="false" onclick="toggleModule(this, 'probe')" type="button">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+</div>
+<span class="status-badge px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PRÊT</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Probe Sniff</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">Écoute requêtes clients</p>
+</div>
+</button>
+<!-- Tuile 5 : BTLE Jam / Spoof -->
+<button class="module-tile min-h-[112px] p-4 rounded-xl bg-surface-container-high text-left flex flex-col justify-between gap-3 active:scale-95 transition-all duration-150 sm:col-span-2 xl:col-span-2" data-active="false" onclick="toggleModule(this, 'btle')" type="button">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="bluetooth_searching">bluetooth_searching</span>
+</div>
+<span class="status-badge px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">PRÊT</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">BTLE Jam / Spoof</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">Bande 2.4 GHz • Advertising Spoof</p>
+</div>
+</button>
+<!-- F9 : spoof d'adresse BD_ADDR du contrôleur (complément du spoof advertising ci-dessus). -->
+<div class="rounded-xl bg-surface-container-high p-4 flex flex-col gap-3 sm:col-span-2 xl:col-span-2">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="fingerprint">fingerprint</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Spoof adresse BD_ADDR</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">Réinitialise le contrôleur : refusé si un lien Bluetooth est actif. ⚠️ Mesuré inopérant sur ce BCM4356A3 (adresse figée OTP/NVRAM) — commande sans effet, sans risque.</p>
+</div>
+<div class="flex gap-2">
+<input id="bt-spoof-addr" type="text" placeholder="XX:XX:XX:XX:XX:XX" maxlength="17" class="flex-1 min-h-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-data-md text-data-md placeholder:text-on-surface-variant" />
+<button id="bt-spoof-btn" type="button" class="min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md">Spoof</button>
+</div>
+</div>
+<!-- F7 (MVP) : Rogue AP ouvert/WPA2 via hostapd — mode alterné, exclusif du moniteur.
+     Portail captif / WPA-Enterprise (hostapd-wpe) / KARMA-MANA : hors périmètre (jalon L séparé). -->
+<div class="rounded-xl bg-surface-container-high p-4 flex flex-col gap-3 sm:col-span-2 xl:col-span-2">
+<div class="flex items-start justify-between w-full">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="wifi_tethering">wifi_tethering</span>
+</div>
+<span id="ap-status-badge" class="status-badge px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">INACTIF</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Rogue AP</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant mt-0.5">⚠️ Prend la radio (mode alterné) : coupe scan/capture/moniteur pendant l'exécution.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<input id="ap-ssid" type="text" placeholder="SSID" maxlength="32" class="flex-1 min-w-[140px] min-h-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-data-md text-data-md placeholder:text-on-surface-variant" />
+<input id="ap-channel" type="number" min="1" max="11" value="6" placeholder="Canal" class="w-20 min-h-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-data-md text-data-md" />
+<input id="ap-passphrase" type="text" placeholder="WPA2 (vide = ouvert)" class="flex-1 min-w-[140px] min-h-[48px] px-3 rounded-lg bg-surface-container text-on-surface font-data-md text-data-md placeholder:text-on-surface-variant" />
+</div>
+<div class="flex gap-2">
+<button id="ap-start-btn" type="button" class="flex-1 min-h-[48px] px-4 rounded-xl bg-primary-container text-on-primary-container font-label-md text-label-md">Démarrer</button>
+<button id="ap-stop-btn" type="button" class="min-h-[48px] px-4 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md">Arrêter</button>
+</div>
+</div>
+</section>
+<!-- Panneau de suivi en temps réel épuré -->
+<aside class="lg:col-span-4 bg-surface-container-low rounded-xl p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Suivi en temps réel</h2>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary font-label-sm text-label-sm" id="live-indicator">EN COURS</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest rounded-lg p-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Paquets envoyés</span>
+<span class="font-data-lg text-data-lg text-primary font-semibold mt-1 block" id="packet-counter">14 820</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Statut Handshake</span>
+<span class="font-data-lg text-data-lg text-tertiary font-semibold mt-1 block" id="handshake-status">4/4 EAPOL</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-3 font-data-sm text-data-sm text-on-surface-variant space-y-1">
+<div class="flex justify-between">
+<span>[TX] Deauth -&gt; FF:FF:FF:FF:FF:FF</span>
+<span class="text-secondary">CH 36</span>
+</div>
+<div class="flex justify-between">
+<span>[RX] EAPOL-Key (4/4) capturé</span>
+<span class="text-tertiary">OK</span>
+</div>
+</div>
+<!-- Bouton d'arrêt d'urgence tactile rouge -->
+<button class="w-full min-h-[56px] px-4 rounded-lg bg-secondary-container text-on-secondary-container font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-all duration-150 horizon-halo-red" onclick="emergencyStop()" type="button">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span>ARRÊT D'URGENCE</span>
+</button>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<nav aria-label="Contrôles de capture" class="fixed bottom-0 left-0 w-full z-50 flex justify-center items-center gap-4 px-6 py-2 shadow-md bg-surface-container-lowest">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-3 ring-2 ring-primary-container active:scale-95 transition-all duration-150 min-w-[48px] min-h-[48px]" type="button">
+<span class="material-symbols-outlined" data-icon="fiber_manual_record" data-weight="fill" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+<span class="font-label-sm text-label-sm mt-0.5">REC</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[48px] min-h-[48px]" onclick="emergencyStop()" type="button">
+<span class="material-symbols-outlined" data-icon="stop">stop</span>
+<span class="font-label-sm text-label-sm mt-0.5">Stop</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[48px] min-h-[48px]" type="button">
+<span class="material-symbols-outlined" data-icon="pause">pause</span>
+<span class="font-label-sm text-label-sm mt-0.5">Pause</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[48px] min-h-[48px]" type="button">
+<span class="material-symbols-outlined" data-icon="wifi_tethering">wifi_tethering</span>
+<span class="font-label-sm text-label-sm mt-0.5">Channel</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[48px] min-h-[48px]" type="button">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+<span class="font-label-sm text-label-sm mt-0.5">Filters</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-3 active:scale-95 transition-all duration-150 min-w-[48px] min-h-[48px]" type="button">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+<span class="font-label-sm text-label-sm mt-0.5">Save PCAP</span>
+</button>
+</nav>

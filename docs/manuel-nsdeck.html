@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NSDeck — Manuel utilisateur</title>
+<style>
+  :root {
+    --bg: #0e1113; --surface: #161a1d; --surface-2: #1d2327; --line: #2a3237;
+    --txt: #e6edf0; --muted: #9fb0b8; --primary: #22d3ee; --primary-ink: #052c33;
+    --accent: #f06; --warn: #f5b945; --ok: #37d399; --danger: #ff5d5d;
+    --radius: 14px; --mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--txt);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: grid; grid-template-columns: 270px 1fr; min-height: 100vh;
+  }
+  /* --- Barre latérale / sommaire --- */
+  aside {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    background: var(--surface); border-right: 1px solid var(--line); padding: 26px 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; margin-bottom: 4px; }
+  .brand .dot { width: 30px; height: 30px; border-radius: 9px;
+    background: radial-gradient(circle at 30% 30%, var(--primary), #0b7c8c);
+    box-shadow: 0 0 0 4px rgba(34,211,238,.12); }
+  .brand b { font-size: 19px; letter-spacing: -.3px; }
+  aside .tag { color: var(--muted); font-size: 12px; margin: 0 0 22px 41px; }
+  nav a { display: block; color: var(--muted); text-decoration: none; padding: 7px 10px;
+    border-radius: 8px; font-size: 14px; }
+  nav a:hover { color: var(--txt); background: var(--surface-2); }
+  nav a.sub { padding-left: 24px; font-size: 13px; }
+  nav .grp { color: var(--primary); font-size: 11px; text-transform: uppercase;
+    letter-spacing: .12em; margin: 18px 10px 6px; }
+  /* --- Contenu --- */
+  main { padding: 54px clamp(24px, 5vw, 72px) 120px; max-width: 920px; }
+  h1 { font-size: 40px; letter-spacing: -1px; margin: 0 0 6px; }
+  .lede { color: var(--muted); font-size: 18px; margin: 0 0 10px; }
+  h2 { font-size: 26px; letter-spacing: -.4px; margin: 54px 0 14px; padding-top: 14px;
+    border-top: 1px solid var(--line); }
+  h3 { font-size: 19px; margin: 30px 0 8px; color: #d6e6ec; }
+  p { margin: 10px 0; }
+  a { color: var(--primary); }
+  code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
+    padding: 2px 6px; border-radius: 6px; color: #bfeefa; }
+  ul, ol { margin: 10px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  kbd { font-family: var(--mono); font-size: .8em; background: #000; border: 1px solid var(--line);
+    border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; }
+  figure { margin: 22px 0; }
+  figure img { width: 100%; display: block; border-radius: var(--radius);
+    border: 1px solid var(--line); box-shadow: 0 18px 40px -22px #000; background: #fff; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 9px; text-align: center; }
+  .redacted-note { font-size: 12px; color: var(--warn); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { body { grid-template-columns: 1fr; } aside { display: none; }
+    .grid2 { grid-template-columns: 1fr; } }
+  /* --- Encadrés --- */
+  .box { border-radius: var(--radius); padding: 14px 18px; margin: 18px 0;
+    border: 1px solid var(--line); background: var(--surface); }
+  .box.legal { border-color: #5a3a3a; background: #1f1414; }
+  .box.tip { border-color: #2d5147; background: #11211c; }
+  .box.warn { border-color: #5a4a22; background: #211c12; }
+  .box .h { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .legal .h { color: #ff9b9b; } .tip .h { color: var(--ok); } .warn .h { color: var(--warn); }
+  .pill { font-family: var(--mono); font-size: 12px; padding: 2px 9px; border-radius: 999px;
+    background: var(--surface-2); color: var(--primary); border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; }
+  td code { white-space: nowrap; }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding: 4px 0 4px 42px; margin: 10px 0; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 2px;
+    width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--primary-ink);
+    font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 70px; padding-top: 18px;
+    border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="dot"></span><b>NSDeck</b></div>
+  <p class="tag">Manuel utilisateur</p>
+  <nav>
+    <a href="#intro">Présentation</a>
+    <a href="#priseenmain">Prise en main</a>
+    <a href="#navigation" class="sub">Navigation &amp; Hub</a>
+    <a href="#rotation" class="sub">Rotation auto</a>
+    <div class="grp">Modules</div>
+    <a href="#scanner">Scanner Wi-Fi / BT</a>
+    <a href="#wireshark">Wireshark Lite</a>
+    <a href="#inspecteur">Inspecteur de trames</a>
+    <a href="#console">Console d'attaque</a>
+    <a href="#pcap">Captures &amp; Réglages</a>
+    <a href="#capteurs">Capteurs (IMU)</a>
+    <div class="grp">Référence</div>
+    <a href="#legal">Cadre légal</a>
+    <a href="#depannage">Dépannage</a>
+    <a href="#raccourcis">Aide-mémoire</a>
+  </nav>
+</aside>
+
+<main>
+  <h1>NSDeck</h1>
+  <p class="lede">Console portative d'audit sans-fil Wi-Fi &amp; Bluetooth/BLE — manuel utilisateur.</p>
+  <p><span class="pill">802.11</span> <span class="pill">BLE</span> <span class="pill">nexmon</span> <span class="pill">tactile 1280×720</span></p>
+
+  <!-- ============================ -->
+  <h2 id="intro">Présentation</h2>
+  <p><strong>NSDeck</strong> est une console portative d'audit radio. Elle regroupe, dans une
+  interface tactile unique, le balayage des réseaux Wi-Fi et des appareils Bluetooth, la capture
+  de trafic 802.11, l'inspection de trames et une console d'attaque (déauthentification, capture
+  de handshake / PMKID). L'appareil embarque une puce <strong>BCM4356</strong> pilotée par le
+  firmware <strong>nexmon</strong> (mode moniteur + injection) et une centrale inertielle pour
+  l'orientation automatique de l'écran.</p>
+
+  <div class="box legal">
+    <div class="h">⚖️ Usage autorisé uniquement</div>
+    NSDeck est un outil d'audit. Ne l'utilisez que sur des réseaux et des appareils qui vous
+    appartiennent ou pour lesquels vous disposez d'une <strong>autorisation écrite</strong>.
+    Voir <a href="#legal">Cadre légal</a>.
+  </div>
+
+  <!-- ============================ -->
+  <h2 id="priseenmain">Prise en main</h2>
+  <p>L'écran est entièrement tactile et pensé pour une utilisation au doigt (cibles agrandies,
+  pas de double-tap). Toute l'interface tient en <strong>1280×720</strong> paysage.</p>
+
+  <h3 id="navigation">Navigation &amp; Hub</h3>
+  <p>Le <strong>Hub</strong> (Menu Principal) est le point de départ. Il propose trois entrées :</p>
+  <figure>
+    <img src="img/hub.png" alt="Menu principal de NSDeck"/>
+    <figcaption>Hub — Menu Principal. État temps réel de l'interface, de la batterie et du stockage dans l'en-tête.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Analyse Passive</strong> → ouvre <a href="#wireshark">Wireshark Lite</a> (capture live 802.11 &amp; BLE).</li>
+    <li><strong>Audit Ciblé</strong> → ouvre le <a href="#scanner">Scanner</a>, puis la <a href="#console">Console d'attaque</a>.</li>
+    <li><strong>Relecture &amp; Réglages</strong> → ouvre le <a href="#pcap">gestionnaire de captures PCAP</a> et les réglages.</li>
+  </ul>
+  <p>Partout dans l'app :</p>
+  <ul>
+    <li>Le <strong>logo NSDeck</strong> (en haut à gauche) ramène au Hub.</li>
+    <li>Le <strong>bouton Retour</strong> rond (en bas à gauche) revient à l'écran précédent.</li>
+    <li>L'icône <strong>⚙ engrenage</strong> (en haut à droite) ouvre les <a href="#pcap">Réglages</a> ;
+        l'icône <strong>capteurs</strong> ouvre le cockpit <a href="#capteurs">IMU</a> ;
+        l'icône <strong>contraste</strong> bascule le thème clair/sombre.</li>
+  </ul>
+
+  <h3 id="rotation">Rotation automatique de l'écran</h3>
+  <p>NSDeck suit la <strong>tenue de la console</strong> grâce à son accéléromètre : l'interface
+  pivote pour rester droite lorsque vous retournez l'appareil. Un petit seuil (zone morte) et une
+  temporisation évitent toute bascule intempestive quand la console est posée à plat.</p>
+  <p>La rotation auto s'active ou se désactive dans les <a href="#pcap">Réglages</a>
+  (interrupteur <em>Rotation auto</em>). Désactivée, l'orientation reste figée en paysage.</p>
+  <div class="box tip"><div class="h">💡 Astuce</div>
+    Si l'orientation d'un quart de tour ne correspond pas à votre prise en main, désactivez la
+    rotation auto dans les Réglages — l'écran reste alors en paysage standard.</div>
+
+  <!-- ============================ -->
+  <h2 id="scanner">Scanner Wi-Fi / BT</h2>
+  <p>Le Scanner recense l'environnement radio : points d'accès Wi-Fi (APs), clients et appareils
+  Bluetooth/BLE. Il se lance depuis <em>Audit Ciblé → Ouvrir Scanner</em>.</p>
+  <figure>
+    <img src="img/scanner.png" alt="Scanner — liste des points d'accès"/>
+    <figcaption>Scanner — onglets Wi-Fi (APs) / Clients / BT·BLE. <span class="redacted-note">SSID et adresses MAC masqués pour la confidentialité.</span></figcaption>
+  </figure>
+  <ul>
+    <li><strong>Onglets</strong> : <em>Wi-Fi (APs)</em>, <em>Clients</em>, <em>BT / BLE</em>. Le compteur <em>Cibles</em> indique le nombre d'éléments détectés.</li>
+    <li>Chaque <strong>carte AP</strong> affiche le SSID, le BSSID, le canal, la bande (2,4/5 GHz), le RSSI et la sécurité (ouvert / WPA / WPA2 / WPA2-ENT / WPA3).</li>
+    <li><strong>Toucher une carte</strong> la déplie et révèle les <strong>attaques disponibles</strong> pour cet AP.</li>
+  </ul>
+
+  <h3>Attaques par point d'accès</h3>
+  <p>Déplier une carte expose les actions réellement applicables à la cible :</p>
+  <figure>
+    <img src="img/scanner-attaques.png" alt="Carte AP dépliée avec les attaques"/>
+    <figcaption>Carte dépliée : Déauth, énumération des Clients, capture de Handshake. <span class="redacted-note">Identifiants masqués.</span></figcaption>
+  </figure>
+  <table>
+    <thead><tr><th>Action</th><th>Effet</th><th>Disponibilité</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Déauth</strong></td><td>Déauthentifie les clients de l'AP (diffusion).</td><td>Toujours</td></tr>
+      <tr><td><strong>Clients</strong></td><td>Énumère les stations associées à l'AP (voir <a href="#console">Console</a>).</td><td>Toujours</td></tr>
+      <tr><td><strong>Handshake</strong></td><td>Capture le handshake / PMKID (EAPOL).</td><td>Réseaux chiffrés (WPA/PSK/SAE/RSN)</td></tr>
+    </tbody>
+  </table>
+  <p>Choisir une attaque <strong>arme la cible</strong> et bascule vers la <a href="#console">Console
+  d'attaque</a>, où l'exécution a lieu.</p>
+
+  <!-- ============================ -->
+  <h2 id="wireshark">Wireshark Lite</h2>
+  <p>Capture live des trames 802.11 (et BLE). On y accède par <em>Analyse Passive → Lancer Capture</em>,
+  ou par le bouton <em>REC rapide</em> du Hub.</p>
+  <figure>
+    <img src="img/wireshark.png" alt="Wireshark Lite en capture"/>
+    <figcaption>Capture live : flux de trames, filtres par type, télémétrie (PKTS / débit). <span class="redacted-note">Adresses MAC masquées.</span></figcaption>
+  </figure>
+  <h3>Barre d'action (bas d'écran)</h3>
+  <table>
+    <thead><tr><th>Bouton</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td><strong>REC</strong></td><td>Démarre la capture. L'interface passe en mode moniteur (⚠️ coupe brièvement le Wi-Fi station).</td></tr>
+      <tr><td><strong>Stop</strong></td><td>Arrête la capture, quitte le mode moniteur et <strong>reconnecte le Wi-Fi</strong> automatiquement.</td></tr>
+      <tr><td><strong>Pause</strong></td><td>Suspend l'affichage du flux.</td></tr>
+      <tr><td><strong>Channel</strong></td><td>Active / désactive le <strong>channel hopping</strong> (voir ci-dessous).</td></tr>
+      <tr><td><strong>Filters</strong></td><td>Filtre le flux par type (Beacon, Probe, Deauth, EAPOL, BLE…).</td></tr>
+      <tr><td><strong>Save PCAP</strong></td><td>Enregistre la capture en fichier <code>.pcap</code> (retrouvé dans <a href="#pcap">Captures</a>).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Channel hopping</h3>
+  <p>Par défaut la capture reste sur un canal fixe. Le bouton <strong>Channel</strong> active le
+  <strong>balayage automatique de canaux</strong> : NSDeck cycle en continu sur les canaux
+  <code>1 · 6 · 11 · 36 · 40 · 44 · 48</code> pour voir l'ensemble du spectre pendant la capture.
+  L'indicateur de canal affiche alors <code>CH ⟳ AUTO (1-48)</code> et le bouton Channel s'allume.</p>
+  <ul>
+    <li>Activé <strong>pendant</strong> une capture : s'applique immédiatement.</li>
+    <li>Activé <strong>à l'arrêt</strong> : il est « armé » et démarre avec le prochain <kbd>REC</kbd>.</li>
+    <li>Le hopping s'arrête automatiquement à l'arrêt de la capture.</li>
+  </ul>
+  <div class="box tip"><div class="h">💡 Astuce</div>
+    Le channel hopping est idéal pour un relevé passif large (découverte). Pour cibler un handshake
+    précis, restez sur le canal de l'AP (canal fixe) afin de ne manquer aucune trame EAPOL.</div>
+
+  <!-- ============================ -->
+  <h2 id="inspecteur">Inspecteur de trames</h2>
+  <p>L'Inspecteur décode une trame en détail : en-têtes 802.11, adresses, couches et champs. On
+  l'ouvre depuis une capture (flux Wireshark) ou depuis un fichier PCAP enregistré.</p>
+  <figure>
+    <img src="img/inspecteur.png" alt="Inspecteur de trames"/>
+    <figcaption>Décodage d'une trame : navigation trame par trame, arbre des champs. <span class="redacted-note">Adresses masquées.</span></figcaption>
+  </figure>
+  <ul>
+    <li>Navigation <strong>trame précédente / suivante</strong>.</li>
+    <li>Arbre des couches (radiotap, 802.11, LLC, etc.) et valeurs de champs.</li>
+  </ul>
+
+  <!-- ============================ -->
+  <h2 id="console">Console d'attaque</h2>
+  <p>La Console exécute les actions armées depuis le <a href="#scanner">Scanner</a>. Son en-tête
+  rappelle la <strong>cible</strong> (SSID, BSSID, canal, bande, RSSI).</p>
+  <figure>
+    <img src="img/console.png" alt="Console d'attaque"/>
+    <figcaption>Console — bandeau cible, modules d'attaque, panneau « Clients associés », arrêt d'urgence. <span class="redacted-note">Cible masquée.</span></figcaption>
+  </figure>
+  <h3>Modules</h3>
+  <table>
+    <thead><tr><th>Module</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Déauth</strong></td><td>Injection de trames de déauthentification 802.11 (diffusion ou client ciblé).</td></tr>
+      <tr><td><strong>Handshake / PMKID</strong></td><td>Capture EAPOL / PMKID du réseau ciblé.</td></tr>
+      <tr><td><strong>Beacon flood</strong></td><td>Émission de SSID aléatoires.</td></tr>
+    </tbody>
+  </table>
+  <h3>Clients associés</h3>
+  <p>Depuis une carte AP, l'action <strong>Clients</strong> énumère les stations associées. La
+  Console affiche chaque client avec un bouton de <strong>déauth ciblée</strong> (exclusive avec la
+  déauth par diffusion).</p>
+  <div class="box warn"><div class="h">⛔ Arrêt d'urgence</div>
+    Le bouton rouge <strong>Tout arrêter</strong> coupe immédiatement toute injection en cours
+    (déauth diffusion et ciblée). À utiliser sans hésiter.</div>
+
+  <!-- ============================ -->
+  <h2 id="pcap">Captures enregistrées &amp; Réglages</h2>
+  <p>Cet écran liste les fichiers de capture et regroupe les réglages matériels. On y accède par
+  <em>Relecture &amp; Réglages → Gérer &amp; Configurer</em> ou l'icône ⚙.</p>
+  <figure>
+    <img src="img/pcap.png" alt="Captures enregistrées et réglages"/>
+    <figcaption>À gauche : captures <code>.pcap</code> / <code>.hc22000</code> (Ouvrir, Exporter, Supprimer). À droite : réglages matériels.</figcaption>
+  </figure>
+  <h3>Captures</h3>
+  <ul>
+    <li>Filtres <em>Tous</em> / <em>.pcap</em> / <em>.hc22000</em>, avec date, taille et type de chaque fichier.</li>
+    <li><strong>Ouvrir</strong> charge le fichier dans l'<a href="#inspecteur">Inspecteur</a> ; <strong>Exporter</strong> ; <strong>Supprimer</strong>.</li>
+  </ul>
+  <h3>Réglages matériels</h3>
+  <table>
+    <thead><tr><th>Réglage</th><th>Détail</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Interface de capture</strong></td><td>Sélection Wi-Fi (<code>wlp1s0</code>) / BT (<code>btle0</code>).</td></tr>
+      <tr><td><strong>Mode Moniteur</strong></td><td>État du mode moniteur (s'active automatiquement à la capture).</td></tr>
+      <tr><td><strong>Rotation auto</strong></td><td>Active le suivi d'orientation par l'IMU (voir <a href="#rotation">Rotation auto</a>).</td></tr>
+      <tr><td><strong>Canal par défaut</strong></td><td>Canal utilisé par la capture (ou <em>Auto</em> = channel hopping).</td></tr>
+      <tr><td><strong>Thème Horizon OS</strong></td><td>Bascule Sombre / Clair.</td></tr>
+      <tr><td><strong>Luminosité</strong></td><td>Indicateur du rétroéclairage (réglage réservé au système).</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============================ -->
+  <h2 id="capteurs">Capteurs (centrale inertielle)</h2>
+  <p>Le cockpit Capteurs affiche en temps réel la centrale inertielle <strong>ICM-40607</strong>
+  (gyroscope + accéléromètre via IIO), l'orientation estimée, la température du SoC, l'état des
+  modules noyau et les manettes Nintendo détectées.</p>
+  <figure>
+    <img src="img/capteurs.png" alt="Cockpit capteurs IMU"/>
+    <figcaption>Capteurs — gyroscope, accéléromètre, orientation, système. Boutons Démarrer le flux / Calibrer / Test vibration.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Démarrer le flux</strong> : lecture live des axes X/Y/Z.</li>
+    <li><strong>Calibrer</strong> : mesure le biais à l'arrêt (console immobile et à plat) et l'enregistre.</li>
+    <li><strong>Test vibration</strong> : impulsion de rumble sur une manette détectée.</li>
+  </ul>
+
+  <!-- ============================ -->
+  <h2 id="legal">Cadre légal</h2>
+  <div class="box legal">
+    <div class="h">⚖️ Responsabilité</div>
+    <p>L'écoute, la déauthentification et la capture de handshake sur des réseaux tiers sont
+    <strong>interdites par la loi</strong> dans la plupart des juridictions (en France, notamment
+    les articles sur l'accès frauduleux et l'atteinte aux systèmes de traitement automatisé de
+    données, et les règles sur l'interception de communications).</p>
+    <p>N'utilisez NSDeck que :</p>
+    <ul>
+      <li>sur <strong>vos propres</strong> réseaux et appareils ;</li>
+      <li>dans le cadre d'un <strong>mandat d'audit écrit</strong> (pentest) délimitant le périmètre ;</li>
+      <li>à des fins <strong>pédagogiques</strong>, sur un banc de test isolé.</li>
+    </ul>
+    <p>Vous êtes seul responsable de l'usage de l'outil.</p>
+  </div>
+
+  <!-- ============================ -->
+  <h2 id="depannage">Dépannage</h2>
+  <table>
+    <thead><tr><th>Symptôme</th><th>Cause &amp; solution</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Scanner : « iw : Device or resource busy (-16) »</strong></td>
+        <td>Collision avec un scan périodique du système. NSDeck <strong>réessaie automatiquement</strong>
+        puis retombe sur le dernier scan en cache. Relancez le scan si la liste est vide.</td>
+      </tr>
+      <tr>
+        <td><strong>Le Wi-Fi se coupe pendant une capture</strong></td>
+        <td>Normal : le mode moniteur réquisitionne la radio. À l'arrêt de la capture (<kbd>Stop</kbd>),
+        le Wi-Fi station est <strong>reconnecté automatiquement</strong>.</td>
+      </tr>
+      <tr>
+        <td><strong>L'écran pivote de façon inattendue</strong></td>
+        <td>Désactivez <em>Rotation auto</em> dans les <a href="#pcap">Réglages</a> pour figer le paysage.</td>
+      </tr>
+      <tr>
+        <td><strong>Aucune trame pendant la capture</strong></td>
+        <td>Vérifiez le canal (ou activez le <a href="#wireshark">channel hopping</a>) et que la cible émet.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ============================ -->
+  <h2 id="raccourcis">Aide-mémoire</h2>
+  <div class="grid2">
+    <div class="box">
+      <div class="h">Navigation</div>
+      <ul>
+        <li>Logo NSDeck → Hub</li>
+        <li>Bouton rond (bas gauche) → Retour</li>
+        <li>⚙ → Réglages · capteurs → IMU · contraste → thème</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="h">Capture</div>
+      <ul>
+        <li>REC → capture (passe en moniteur)</li>
+        <li>Channel → channel hopping ON/OFF</li>
+        <li>Stop → arrêt + reconnexion Wi-Fi</li>
+        <li>Save PCAP → enregistrement</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="h">Audit</div>
+      <ul>
+        <li>Scanner → toucher une carte AP → attaques</li>
+        <li>Déauth / Clients / Handshake → Console</li>
+        <li>Console : « Tout arrêter » = arrêt d'urgence</li>
+      </ul>
+    </div>
+    <div class="box">
+      <div class="h">Matériel</div>
+      <ul>
+        <li>Wi-Fi : BCM4356 + nexmon (<code>wlp1s0</code>)</li>
+        <li>IMU : ICM-40607 (gyro + accel)</li>
+        <li>Écran tactile 1280×720 paysage</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    NSDeck — Manuel utilisateur. Document généré pour la prise en main de la console d'audit.
+    Les captures d'écran dont les identifiants réseau ont été masqués le sont pour préserver la
+    confidentialité de l'environnement de test.
+  </footer>
+</main>
+<script>
+  // Repli propre tant qu'une capture n'est pas encore disponible (ex. écrans Wi-Fi
+  // en attente d'un power-cycle de la console) : on remplace l'image cassée par un cadre.
+  document.querySelectorAll('figure img').forEach(function (img) {
+    img.addEventListener('error', function () {
+      var ph = document.createElement('div');
+      ph.textContent = '📷 Capture à venir';
+      ph.style.cssText = 'aspect-ratio:16/9;display:grid;place-items:center;border:1px dashed var(--line);' +
+        'border-radius:var(--radius);color:var(--muted);background:var(--surface);font-size:15px;';
+      img.replaceWith(ph);
+    });
+  });
+</script>
+</body>
+</html>

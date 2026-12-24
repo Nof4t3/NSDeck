@@ -1,0 +1,5 @@
+# NSDeck — elevation sans mot de passe des seules commandes radio appelees par l'app.
+# Deployer en /etc/sudoers.d/nsdeck (proprietaire root:root, mode 0440).
+# Remplacer <youruser> par l'utilisateur qui lance l'app (celle-ci tourne en utilisateur
+# normal ; elle n'invoque que ces binaires via `sudo -n`).
+<youruser> ALL=(root) NOPASSWD: /usr/sbin/iw, /usr/bin/tshark, /usr/bin/tcpdump, /usr/bin/pkill, /usr/local/bin/nexutil, /usr/local/sbin/nsdeck-monitor, /usr/local/sbin/nsdeck-btmon, /usr/local/bin/bdaddr, /usr/sbin/hostapd, /usr/bin/nmcli

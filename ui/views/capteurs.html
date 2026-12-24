@@ -1,0 +1,148 @@
+<!-- Capteurs — cockpit centrale inertielle ICM-40607 (IIO) + Joy-Con / système. -->
+<!-- TopAppBar -->
+<header class="w-full bg-surface-container-lowest shadow-sm sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button aria-label="Retour" class="w-11 h-11 rounded-full flex items-center justify-center bg-surface-container text-on-surface-variant transition-all active:scale-95" data-route="hub" type="button">
+<span class="material-symbols-outlined text-xl">arrow_back</span>
+</button>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-2xl">screen_rotation</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Capteurs</span>
+</div>
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high">
+<span id="cap-dot" class="w-2 h-2 rounded-full bg-on-surface-variant/40"></span>
+<span class="font-data-md text-data-md text-on-surface-variant">ICM-40607 • IIO • <span id="cap-rate">—</span> Hz</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">device_thermostat</span>
+<span class="font-data-md text-data-md text-on-surface"><span id="soc-temp">—</span> °C</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">schedule</span>
+<span class="font-data-md text-data-md text-on-surface">14:32</span>
+</div>
+<button aria-label="Paramètres" class="w-12 h-12 rounded-full flex items-center justify-center bg-surface-container text-on-surface-variant transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Contenu -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 pb-24 flex flex-col gap-gutter">
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Centrale inertielle</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Gyroscope &amp; accéléromètre de la console (lecture IIO temps réel)</p>
+</div>
+<div id="cap-msg" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low font-label-sm text-label-sm text-on-surface-variant">Flux à l'arrêt</div>
+</div>
+<!-- Gyro + Accel -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Gyroscope -->
+<section class="bg-surface-container-high rounded-xl p-6">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-primary-container/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-primary">rotate_right</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Gyroscope</h2>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">rad/s</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="axis-row" data-axis="gyro-x"><span class="axis-name">X</span><div class="axis-track"><span class="axis-zero"></span><span class="axis-thumb"></span></div><span class="axis-val" id="gyro-x">0.000</span></div>
+<div class="axis-row" data-axis="gyro-y"><span class="axis-name">Y</span><div class="axis-track"><span class="axis-zero"></span><span class="axis-thumb"></span></div><span class="axis-val" id="gyro-y">0.000</span></div>
+<div class="axis-row" data-axis="gyro-z"><span class="axis-name">Z</span><div class="axis-track"><span class="axis-zero"></span><span class="axis-thumb"></span></div><span class="axis-val" id="gyro-z">0.000</span></div>
+</div>
+</section>
+<!-- Accéléromètre -->
+<section class="bg-surface-container-high rounded-xl p-6">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-tertiary-container/15 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-tertiary">speed</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Accéléromètre</h2>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">m/s²</span>
+</div>
+<div class="flex flex-col gap-4">
+<div class="axis-row" data-axis="accel-x"><span class="axis-name">X</span><div class="axis-track"><span class="axis-zero"></span><span class="axis-thumb"></span></div><span class="axis-val" id="accel-x">0.000</span></div>
+<div class="axis-row" data-axis="accel-y"><span class="axis-name">Y</span><div class="axis-track"><span class="axis-zero"></span><span class="axis-thumb"></span></div><span class="axis-val" id="accel-y">0.000</span></div>
+<div class="axis-row" data-axis="accel-z"><span class="axis-name">Z</span><div class="axis-track"><span class="axis-zero"></span><span class="axis-thumb"></span></div><span class="axis-val" id="accel-z">0.000</span></div>
+</div>
+</section>
+</div>
+<!-- Orientation + Système -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Orientation / niveau -->
+<section class="bg-surface-container-high rounded-xl p-6">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-on-surface">screen_rotation_alt</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Orientation</h2>
+</div>
+<span id="orientation" class="px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">Paysage</span>
+</div>
+<div class="flex items-center gap-6">
+<!-- Niveau à bulle (dérivé de l'accéléromètre) -->
+<div id="level-ring" class="relative w-28 h-28 rounded-full bg-surface-container-highest border border-outline-variant/40 flex items-center justify-center shrink-0">
+<span class="absolute w-px h-full bg-outline-variant/30"></span>
+<span class="absolute w-full h-px bg-outline-variant/30"></span>
+<span id="level-dot" class="absolute w-5 h-5 rounded-full bg-primary shadow-lg transition-all duration-100"></span>
+</div>
+<div class="flex flex-col gap-2 text-on-surface-variant">
+<p class="font-body-md text-body-md">Inclinaison estimée par la gravité.</p>
+<p class="font-data-md text-data-md">Tangage <span id="pitch" class="text-on-surface">0°</span> · Roulis <span id="roll" class="text-on-surface">0°</span></p>
+</div>
+</div>
+</section>
+<!-- Système -->
+<section class="bg-surface-container-high rounded-xl p-6">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-11 h-11 rounded-xl bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-on-surface">memory</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Système</h2>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Module <code class="font-data-sm text-data-sm">inv_icm42600</code></span>
+<span id="mod-icm" class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">—</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Module <code class="font-data-sm text-data-sm">hid_nintendo</code></span>
+<span id="mod-hid" class="px-2.5 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">—</span>
+</div>
+<div class="pt-2 border-t border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-2">Manettes Nintendo</p>
+<div id="joycons" class="flex flex-col gap-2">
+<p class="font-body-md text-body-md text-on-surface-variant">Aucune détectée</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Barre d'actions -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest shadow-md">
+<div class="flex justify-center items-center gap-4 px-6 py-2.5 max-w-7xl mx-auto">
+<button id="btn-stream" class="min-h-[48px] px-5 rounded-full bg-primary-container text-on-primary flex items-center gap-2.5 font-label-lg text-label-lg transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span id="btn-stream-label">Démarrer le flux</span>
+</button>
+<button id="btn-cal" class="min-h-[48px] px-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center gap-2.5 font-label-lg text-label-lg transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">center_focus_strong</span>
+<span>Calibrer</span>
+</button>
+<button id="btn-rumble" class="min-h-[48px] px-5 rounded-full bg-secondary-container/20 text-secondary flex items-center gap-2.5 font-label-lg text-label-lg transition-all duration-150 active:scale-95" type="button">
+<span class="material-symbols-outlined text-xl">vibration</span>
+<span>Test vibration</span>
+</button>
+</div>
+</nav>
