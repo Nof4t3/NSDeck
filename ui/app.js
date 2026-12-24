@@ -2036,6 +2036,14 @@
       if (!wifi.capConsole) {
         wifi.capConsole = listen("nsdeck-capture", (ev) => countEapol(root, ev.payload));
       }
+      // F1a — PMKID live : un EAPOL M1 vu pendant la capture suggère un PMKID (à confirmer
+      // à l'export F3, seul endroit où il est réellement extrait).
+      if (!wifi.pmkidLiveUnlisten) {
+        wifi.pmkidLiveUnlisten = listen("nsdeck-pmkid", (ev) => {
+          const status = root.querySelector("#pmkid-status");
+          if (status) status.textContent = `${ev.payload.seen} M1 vu(s) en direct — export F3 pour confirmer le PMKID.`;
+        });
+      }
       setTileActive(el, true, "DÉMARRAGE");
       await invoke("capture_start", { channel: wifi.target.channel });
       wifi.handshakeOn = true; setTileActive(el, true, "CAPTURE"); updateLive(root);

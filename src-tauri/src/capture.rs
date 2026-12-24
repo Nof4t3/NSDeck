@@ -86,6 +86,16 @@ pub fn parse_summary_line(line: &str) -> Option<Packet> {
     })
 }
 
+/// F1a — un PMKID n'est émis par l'AP que dans l'EAPOL **M1** (message 1 de 4) ; tshark
+/// l'indique en clair dans la colonne Info de son résumé une ligne. Détecter M1 ici (plutôt
+/// qu'extraire le KDE PMKID lui-même, qui demanderait un pipeline à champs dédié au lieu du
+/// résumé une-ligne actuel) suffit comme signal live : c'est le même critère que celui déjà
+/// utilisé pour valider F1b à la main (docs/jalon0-validation.md) — « M1 observé » = PMKID
+/// probablement présent, à confirmer à l'export (F3, `crackexport::to_22000`).
+fn is_eapol_m1(packet: &Packet) -> bool {
+    packet.proto == "EAPOL" && packet.info.contains("1 of 4")
+}
+
 pub fn capture_dir() -> Result<PathBuf, String> {
     let base = std::env::var_os("XDG_DATA_HOME")
         .map(PathBuf::from)
@@ -130,6 +140,7 @@ pub fn start(app: AppHandle, channel: u32) -> Result<CaptureInfo, String> {
 
     let running = Arc::new(AtomicBool::new(true));
     let total = Arc::new(AtomicU64::new(0));
+    let pmkid_seen = Arc::new(AtomicU64::new(0));
     let buffer: Arc<Mutex<Vec<Packet>>> = Arc::new(Mutex::new(Vec::new()));
     let stderr_tail: Arc<Mutex<String>> = Arc::new(Mutex::new(String::new()));
 
@@ -144,12 +155,15 @@ pub fn start(app: AppHandle, channel: u32) -> Result<CaptureInfo, String> {
         });
     }
     if let Some(stdout) = child.stdout.take() {
-        let (buffer, total, running, tail, app) =
-            (buffer.clone(), total.clone(), running.clone(), stderr_tail.clone(), app.clone());
+        let (buffer, total, pmkid_seen, running, tail, app) =
+            (buffer.clone(), total.clone(), pmkid_seen.clone(), running.clone(), stderr_tail.clone(), app.clone());
         thread::spawn(move || {
             for line in BufReader::new(stdout).lines().map_while(Result::ok) {
                 if let Some(packet) = parse_summary_line(&line) {
                     total.fetch_add(1, Ordering::Relaxed);
+                    if is_eapol_m1(&packet) {
+                        pmkid_seen.fetch_add(1, Ordering::Relaxed);
+                    }
                     if let Ok(mut buffer) = buffer.lock() {
                         buffer.push(packet);
                         let excess = buffer.len().saturating_sub(MAX_BATCH * 4);
@@ -167,8 +181,9 @@ pub fn start(app: AppHandle, channel: u32) -> Result<CaptureInfo, String> {
         });
     }
     {
-        let (buffer, total, running, app) = (buffer, total, running.clone(), app);
+        let (buffer, total, pmkid_seen, running, app) = (buffer, total, pmkid_seen, running.clone(), app);
         thread::spawn(move || {
+            let mut pmkid_last = 0u64;
             while running.load(Ordering::Relaxed) {
                 thread::sleep(FLUSH_INTERVAL);
                 let batch: Vec<Packet> = match buffer.lock() {
@@ -183,6 +198,13 @@ pub fn start(app: AppHandle, channel: u32) -> Result<CaptureInfo, String> {
                         "nsdeck-capture",
                         serde_json::json!({ "packets": batch, "total": total.load(Ordering::Relaxed) }),
                     );
+                }
+                // F1a — n'émet que si le compte a changé depuis le dernier flush (pas de
+                // bruit d'évènements identiques toutes les 250 ms).
+                let pmkid_now = pmkid_seen.load(Ordering::Relaxed);
+                if pmkid_now != pmkid_last {
+                    pmkid_last = pmkid_now;
+                    let _ = app.emit("nsdeck-pmkid", serde_json::json!({ "seen": pmkid_now }));
                 }
             }
         });
@@ -255,5 +277,36 @@ mod tests {
         assert!(parse_summary_line("Capturing on 'wlp1s0'").is_none());
         assert!(parse_summary_line("12 packets captured").is_none());
         assert!(parse_summary_line("").is_none());
+    }
+
+    #[test]
+    fn detects_eapol_message_1_of_4() {
+        let line = "   12 1.234567 d8:32:14:d2:13:02 → 02:aa:bb:cc:dd:ee EAPOL 133 Key (Message 1 of 4)";
+        let packet = parse_summary_line(line).unwrap();
+        assert!(is_eapol_m1(&packet));
+    }
+
+    #[test]
+    fn ignores_eapol_messages_2_to_4() {
+        let line = "   13 1.3 02:aa:bb:cc:dd:ee → d8:32:14:d2:13:02 EAPOL 133 Key (Message 2 of 4)";
+        let packet = parse_summary_line(line).unwrap();
+        assert!(!is_eapol_m1(&packet));
+    }
+
+    #[test]
+    fn ignores_non_eapol_protocols() {
+        let line = "   14 1.4 d8:32:14:d2:13:02 → Broadcast 802.11 248 Beacon frame, SN=12";
+        let packet = parse_summary_line(line).unwrap();
+        assert!(!is_eapol_m1(&packet));
+    }
+
+    #[test]
+    fn matches_card_fixture_tshark_eapol() {
+        // Même contenu que docs/fixtures/tshark-eapol.txt (pas un include_str! : ce fichier
+        // n'est pas déployé sur la carte, seul src-tauri/ui le sont) : 2 handshakes, donc 2
+        // M1 attendus sur les 8 lignes.
+        let fixture = "   100 5.100000 de:ad:be:ef:00:02 → ff:ff:ff:ff:ff:ff 802.11 248 Beacon frame, SN=1, SSID=\"LabWPA2\"\n   101 5.123456 de:ad:be:ef:00:02 → 11:22:33:44:55:66 EAPOL 155 Key (Message 1 of 4)\n   102 5.223456 11:22:33:44:55:66 → de:ad:be:ef:00:02 EAPOL 213 Key (Message 2 of 4)\n   103 5.243456 de:ad:be:ef:00:02 → 11:22:33:44:55:66 EAPOL 189 Key (Message 3 of 4)\n   104 5.263456 11:22:33:44:55:66 → de:ad:be:ef:00:02 EAPOL 155 Key (Message 4 of 4)\n   118 5.900000 11:22:33:44:55:66 → de:ad:be:ef:00:02 802.11 86 QoS Data, SN=10\n   120 6.000000 de:ad:be:ef:00:03 → 99:88:77:66:55:44 EAPOL 155 Key (Message 1 of 4)\n   121 6.100000 99:88:77:66:55:44 → de:ad:be:ef:00:03 EAPOL 213 Key (Message 2 of 4)";
+        let m1_count = fixture.lines().filter_map(parse_summary_line).filter(is_eapol_m1).count();
+        assert_eq!(m1_count, 2);
     }
 }
